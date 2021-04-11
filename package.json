@@ -39,7 +39,6 @@
         "es6-promise": "^4.2.8",
         "fast-stringify": "^2.0.0",
         "fuzzysort": "^1.1.4",
-        "web-animations-js": "^2.3.2",
         "whatwg-fetch": "^3.6.2"
     },
     "devDependencies": {

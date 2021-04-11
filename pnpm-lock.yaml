@@ -42,7 +42,6 @@ specifiers:
   typescript: ^4.2.4
   ultra-runner: ^3.10.5
   vinyl-sourcemaps-apply: ^0.2.1
-  web-animations-js: ^2.3.2
   whatwg-fetch: ^3.6.2
 
 dependencies:
@@ -50,7 +49,6 @@ dependencies:
   es6-promise: 4.2.8
   fast-stringify: 2.0.0
   fuzzysort: 1.1.4
-  web-animations-js: 2.3.2
   whatwg-fetch: 3.6.2
 
 devDependencies:
@@ -4801,10 +4799,6 @@ packages:
     resolution: {integrity: sha1-wGavtYK7HLQSjWDqkjkulNXp2+w=}
     engines: {node: '>=0.10.0'}
     dev: true
-
-  /web-animations-js/2.3.2:
-    resolution: {integrity: sha512-TOMFWtQdxzjWp8qx4DAraTWTsdhxVSiWa6NkPFSaPtZ1diKUxTn4yTix73A1euG1WbSOMMPcY51cnjTIHrGtDA==}
-    dev: false
 
   /whatwg-fetch/3.6.2:
     resolution: {integrity: sha512-bJlen0FcuU/0EMLrdbJ7zOnW6ITZLrZMIarMUVmdKtsGvZna8vxKYaexICWPfZ8qwf9fzNq+UEIZrnSaApt6RA==}
