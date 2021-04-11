@@ -235,8 +235,8 @@ tasks({
             import("@fullhuman/postcss-purgecss"),
         ]);
 
-        return stream(`${cssFolder}/*.css`,
-            {
+        return streamList(
+            [[`${cssFolder}/*.css`, `!${cssFolder}/no-script.css`], {
                 pipes: [
                     // Concat all files
                     concat("app.min.css"),
@@ -281,7 +281,23 @@ tasks({
                     ]),
                 ],
                 dest: cssFolder,
-            })
+            }],
+
+            [`${cssFolder}/no-script.css`, {
+                pipes: [
+                    // rename({ suffix: ".min" }),
+
+                    postcss([
+                        // Prefix & Compress CSS
+                        csso(),
+                        autoprefixer({
+                            overrideBrowserslist: ["defaults"],
+                        }),
+                    ]),
+                ],
+                dest: cssFolder,
+            }
+        ])
     }
 });
 

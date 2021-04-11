@@ -1,0 +1,46 @@
+
+.splashscreen-overlay,
+.splashscreen,
+.placeholder-img,
+.search-overlay,
+.search-banner,.hide-no-script {
+    display: none;
+}
+
+[data-wrapper] {
+    transition: none;
+}
+
+.navbar, .navbar * {
+    transition: none;
+}
+
+@media (prefers-color-scheme: light) {
+    html,
+    html:not([data-theme="dark"]),
+    html[data-theme="dark"] {
+        --bg: #fff;
+        --bg-invert: black;
+
+        --surface: #d5d2e4;
+        --surface-invert: #232325;
+
+        --text: #000000;
+        --text-invert:  #ffffff;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    html,
+    html:not([data-theme="dark"]),
+    html[data-theme="dark"] {
+        --bg: black;
+        --bg-invert: white;
+
+        --surface: #232325;
+        --surface-invert: #d5d2e4;
+
+        --text:  #ffffff;
+        --text-invert: #000000;
+    }
+}

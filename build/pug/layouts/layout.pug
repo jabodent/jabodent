@@ -84,52 +84,7 @@ html(lang="en")
     link.style-concat(rel="stylesheet", href="/css/tailwind.css", async)
     link.style-concat(rel="stylesheet", href="/css/app.css", async)
     noscript
-      style.
-        .splashscreen-overlay,
-        .splashscreen,
-        .placeholder-img,
-        .search-overlay,
-        .search-banner,.hide-no-script {
-          display: none;
-        }
-
-        [data-wrapper] {
-          transition: none;
-        }
-
-        .navbar, .navbar * {
-          transition: none;
-        }
-
-        @media (prefers-color-scheme: light) {
-          html,
-          html:not([data-theme="dark"]),
-          html[data-theme="dark"] {
-              --bg: #fff;
-              --bg-invert: black;
-
-              --surface: #d5d2e4;
-              --surface-invert: #232325;
-
-              --text: #000000;
-              --text-invert:  #ffffff;
-          }
-        }
-
-        @media (prefers-color-scheme: dark) {
-          html,
-          html:not([data-theme="dark"]),
-          html[data-theme="dark"] {
-              --bg: black;
-              --bg-invert: white;
-
-              --surface: #232325;
-              --surface-invert: #d5d2e4;
-
-              --text:  #ffffff;
-              --text-invert: #000000;
-          }
-        }
+      link(rel="stylesheet", href="/css/no-script.css", async)
 
     script(src="/js/theme.min.js", async)
     script(src=`${self.jamstack ? "/polyfill/polyfill.js" : `https://cdn.polyfill.io/v3/polyfill.min.js?features=default,es2015,es2016,es2017,es2018,Object.entries,fetch,IntersectionObserver,IntersectionObserverEntry,smoothscroll,matchMedia,localStorage,getComputedStyle,Element.prototype.scrollIntoView,WebAnimations`}` defer)
