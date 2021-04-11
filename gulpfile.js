@@ -225,14 +225,12 @@ tasks({
             { default: postcss },
             { default: autoprefixer },
             { default: csso },
-            { default: purge },
         ] = await Promise.all([
             import("gulp-concat"),
 
             import("gulp-postcss"),
             import("autoprefixer"),
             import("postcss-csso"),
-            import("@fullhuman/postcss-purgecss"),
         ]);
 
         return streamList([
@@ -242,39 +240,7 @@ tasks({
                     concat("app.min.css"),
 
                     postcss([
-                        // Purge, Prefix & Compress CSS
-                        purge({
-                            mode: "all",
-                            content: [`${htmlFolder}/**/*.html`],
-
-                            safelist: [
-                                "min-h-400",
-                                "min-h-500",
-                                "searching",
-                                // "focus",
-                                /-webkit-scrollbar/,
-                                /active/,
-                                /show/,
-                                /hide/,
-                                /light/,
-                                /dark/,
-                                "data-theme"
-                            ],
-                            keyframes: false,
-                            fontFace: false,
-                            defaultExtractor: (content) => {
-                                // Capture as liberally as possible, including things like `h-(screen-1.5)`
-                                const broadMatches =
-                                    content.match(/[^<>"'`\s]*[^<>"'`\s:]/g) ||
-                                    []; // Capture classes within other delimiters like .block(class="w-1/2") in Pug
-
-                                const innerMatches =
-                                    content.match(
-                                        /[^<>"'`\s.(){}\[\]#=%]*[^<>"'`\s.(){}\[\]#=%:]/g
-                                    ) || [];
-                                return broadMatches.concat(innerMatches);
-                            },
-                        }),
+                        // Prefix & Compress CSS
                         csso(),
                         autoprefixer({
                             overrideBrowserslist: ["defaults"],
