@@ -844,6 +844,10 @@ img {
         cursor: grab;
         height: 464px;
         width: 100%;
+
+        &.initialized {
+            scroll-snap-type: none;
+        }
     }
 
     &-viewport {

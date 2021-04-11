@@ -51,6 +51,10 @@ export class Carousel extends Service {
             this.container = this.rootElement.getElementsByClassName(
                 "carousel-container"
             )[0] as HTMLElement;
+
+            // Stop native overflow scroll
+            this.container.classList.add("initialized");
+
             this.viewport = this.rootElement.getElementsByClassName(
                 "carousel-viewport"
             )[0] as HTMLElement;
