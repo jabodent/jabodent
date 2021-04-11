@@ -55,8 +55,6 @@ const pugConfig = {
     self: true,
 };
 
-// const plumber = require("gulp-plumber");
-// const pug = require("gulp-pug");
 const rename = require("gulp-rename");
 tasks({
     "app-html": async () => {
@@ -84,11 +82,9 @@ tasks({
         const [
             { default: plumber },
             { default: pug },
-            // { default: rename },
         ] = await Promise.all([
             import("gulp-plumber"),
             import("gulp-pug"),
-            // import("gulp-rename"),
         ]);
 
         let data = require(resolve);
@@ -134,11 +130,9 @@ tasks({
         const [
             { default: plumber },
             { default: pug },
-            // { default: rename },
         ] = await Promise.all([
             import("gulp-plumber"),
             import("gulp-pug"),
-            // import("gulp-rename"),
         ]);
 
         let data = require(resolve);
@@ -233,39 +227,26 @@ tasks({
             import("postcss-csso"),
         ]);
 
-        return streamList([
-            [[`${cssFolder}/*.css`, `!${cssFolder}/no-script.css`], {
-                pipes: [
-                    // Concat all files
-                    concat("app.min.css"),
+        await stream([`${cssFolder}/*.css`, `!${cssFolder}/no-script.css`], {
+            pipes: [
+                // Concat all files
+                concat("app.min.css"),
+            ],
+            dest: cssFolder,
+        });
 
-                    postcss([
-                        // Prefix & Compress CSS
-                        csso(),
-                        autoprefixer({
-                            overrideBrowserslist: ["defaults"],
-                        }),
-                    ]),
-                ],
-                dest: cssFolder,
-            }],
-
-            [`${cssFolder}/no-script.css`, {
-                pipes: [
-                    // rename({ suffix: ".min" }),
-
-                    postcss([
-                        // Prefix & Compress CSS
-                        csso(),
-                        autoprefixer({
-                            overrideBrowserslist: ["defaults"],
-                        }),
-                    ]),
-                ],
-                dest: cssFolder,
-            }
-        ]
-    ])
+        return stream(`${cssFolder}/*.css`, {
+            pipes: [
+                postcss([
+                    // Prefix & Compress CSS
+                    csso(),
+                    autoprefixer({
+                        overrideBrowserslist: ["defaults"],
+                    }),
+                ]),
+            ],
+            dest: cssFolder,
+        });
     }
 });
 
@@ -341,7 +322,7 @@ tasks({
             dest: jsFolder, // Output
         });
     },
-    optimize: async () => {
+    "optimize": async () => {
         let [
             { default: typescript },
             { default: terser },
