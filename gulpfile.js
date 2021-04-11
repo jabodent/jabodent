@@ -235,7 +235,7 @@ tasks({
             import("@fullhuman/postcss-purgecss"),
         ]);
 
-        return streamList(
+        return streamList([
             [[`${cssFolder}/*.css`, `!${cssFolder}/no-script.css`], {
                 pipes: [
                     // Concat all files
@@ -258,6 +258,7 @@ tasks({
                                 /hide/,
                                 /light/,
                                 /dark/,
+                                "data-theme"
                             ],
                             keyframes: false,
                             fontFace: false,
@@ -297,7 +298,8 @@ tasks({
                 ],
                 dest: cssFolder,
             }
-        ])
+        ]
+    ])
     }
 });
 
