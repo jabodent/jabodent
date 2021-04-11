@@ -217,8 +217,6 @@ tasks({
             end: browserSync ? [browserSync.stream()] : undefined,
         });
     },
-
-    css: parallelFn("app-css", "tailwind-css"),
 });
 
 // JS tasks
@@ -243,7 +241,7 @@ tasks({
                     minify: true,
                     sourcemap: true,
                     outfile: "modern.min.js",
-                    target: ["chrome71"],
+                    target: ["chrome83"],
                 }),
             ],
             dest: jsFolder, // Output
@@ -269,7 +267,7 @@ tasks({
                     bundle: true,
                     minify: true,
                     outfile: "legacy.min.js",
-                    target: ["chrome58", "firefox57", "safari11", "edge16"],
+                    target: ["chrome58"],
                 }),
             ],
             dest: jsFolder, // Output
@@ -286,7 +284,7 @@ tasks({
                 esbuild({
                     bundle: true,
                     minify: true,
-                    target: ["chrome58", "firefox57", "safari11", "edge16"],
+                    target: ["chrome58"],
                 }),
                 rename({ suffix: ".min", extname: ".js" }), // Rename
             ],
@@ -296,11 +294,9 @@ tasks({
     optimize: async () => {
         let [
             { default: typescript },
-            // { default: swc },
             { default: terser },
         ] = await Promise.all([
             import("gulp-typescript"),
-            // import("gulp-swc"),
             import("gulp-terser"),
         ]);
 
@@ -317,30 +313,12 @@ tasks({
                     declaration: false,
                     isolatedModules: true,
                 }),
-                // swc({
-                //     jsc: {
-                //         externalHelpers: false,
-                //         target: "es5",
-                //         parser: {
-                //             // file use ecmascript
-                //             syntax: "ecmascript",
-                //             decorators: false,
-                //         },
-                //     },
-                // }),
 
                 // Minify
                 terser({
                     keep_fnames: false, // change to true here
                     toplevel: true,
-                    // compress: {
-                    //     dead_code: true,
-                    //     pure_getters: true,
-                    // },
                     compress: false,
-                    // output: {
-                    //     comments: /^!/,
-                    // },
                     ecma: 5,
                 }),
             ],
@@ -659,7 +637,8 @@ task("watch", async () => {
     );
     watch(`${sassFolder}/**/*.scss`, series(`app-css`));
     watch(
-        [`${sassFolder}/tailwind.css`, `./tailwind.js`],
+        [`${sassFolder}/tailwind.css`, `./tailwind.js`, 
+        `${pugFolder}/**/*.pug`],
         { delay: 100 },
         series(`tailwind-css`)
     );
@@ -679,11 +658,11 @@ task(
     "build",
     series(
         "clean",
-        parallel("html", "css", "js", "assets"),
-        parallel("indexer", "inline", "optimize")
+        parallelFn("html", "app-css", "js", "assets"),
+        parallelFn("tailwind-css", "indexer", "inline", "optimize")
     )
 );
 task(
     "default",
-    series("clean", parallel("html", "css", "js", "assets"), "indexer", "watch")
+    series("clean", parallelFn("html", "app-css", "js", "assets"), parallelFn("tailwind-css", "indexer"), "watch")
 );

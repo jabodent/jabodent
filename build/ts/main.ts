@@ -93,7 +93,7 @@ try {
         else if (navbar.classList.contains("dark")) navbar.classList.remove("dark");
 
 
-        toTopEl = document.querySelector(".back-to-top");
+        toTopEl = document.querySelector(".scrollto-top");
         if (toTopEl)
             toTopEl.addEventListener("click", ScrollToTopEventListener);
 
