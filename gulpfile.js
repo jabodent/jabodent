@@ -215,35 +215,14 @@ tasks({
     "concat-css": async () => {
         let [
             { default: concat },
-
-            { default: postcss },
-            { default: autoprefixer },
-            { default: csso },
         ] = await Promise.all([
             import("gulp-concat"),
-
-            import("gulp-postcss"),
-            import("autoprefixer"),
-            import("postcss-csso"),
         ]);
 
-        await stream([`${cssFolder}/*.css`, `!${cssFolder}/no-script.css`], {
+        return stream([`${cssFolder}/*.css`, `!${cssFolder}/no-script.css`], {
             pipes: [
                 // Concat all files
                 concat("app.min.css"),
-            ],
-            dest: cssFolder,
-        });
-
-        return stream(`${cssFolder}/*.css`, {
-            pipes: [
-                postcss([
-                    // Prefix & Compress CSS
-                    csso(),
-                    autoprefixer({
-                        overrideBrowserslist: ["defaults"],
-                    }),
-                ]),
             ],
             dest: cssFolder,
         });
@@ -359,6 +338,64 @@ tasks({
     js: parallelFn(`modern-js`, dev ? null : `legacy-js`, `other-js`),
 });
 
+task("optimize", async () => {
+    let [
+        { default: typescript },
+        { default: terser },
+
+        { default: postcss },
+        { default: autoprefixer },
+        { default: csso },
+    ] = await Promise.all([
+        import("gulp-typescript"),
+        import("gulp-terser"),
+
+        import("gulp-postcss"),
+        import("autoprefixer"),
+        import("postcss-csso"),
+    ]);
+
+    return streamList([
+        [[`${jsFolder}/*.js`, `!${jsFolder}/modern.min.js`], {
+            pipes: [
+                // Support for es5
+                typescript({
+                    target: "ES5",
+                    allowJs: true,
+                    checkJs: false,
+                    noEmit: true,
+                    noEmitOnError: true,
+                    sourceMap: false,
+                    declaration: false,
+                    isolatedModules: true,
+                }),
+
+                // Minify
+                terser({
+                    keep_fnames: false, // change to true here
+                    toplevel: true,
+                    compress: false,
+                    ecma: 5,
+                }),
+            ],
+            dest: jsFolder, // Output
+        }],
+
+        [`${cssFolder}/*.css`, {
+            pipes: [
+                postcss([
+                    // Prefix & Compress CSS
+                    csso(),
+                    autoprefixer({
+                        overrideBrowserslist: ["defaults"],
+                    }),
+                ]),
+            ],
+            dest: cssFolder,
+        }]
+    ]);
+});
+
 // Other assets
 task("assets", () => {
     return stream(`${assetsFolder}/**/*`, {
@@ -471,18 +508,10 @@ task("indexer", async () => {
                             {
                                 pages: ["**/*"],
                                 changefreq: "monthly",
-                                // priority: 0.5,
-                                // lastmod: Date.now(),
                                 getLoc(siteUrl, loc, entry) {
                                     // Removes the file extension if it exists
                                     return loc.replace(/\.\w+$/, "");
                                 },
-                                // hreflang: [{
-                                //     lang: 'ru',
-                                //     getHref(siteUrl, file, lang, loc) {
-                                //         return 'http://www.amazon.ru/' + file;
-                                //     }
-                                // }]
                             },
                         ],
                     }),
@@ -629,8 +658,8 @@ task(
     series(
         "clean",
         parallelFn("html", "app-css", "js", "assets"),
-        parallelFn("tailwind-css", "indexer", "inline", "optimize"),
-        "concat-css"
+        parallelFn("tailwind-css", "indexer", "inline"),
+        "concat-css", "optimize"
     )
 );
 task(
