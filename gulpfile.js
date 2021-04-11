@@ -217,6 +217,72 @@ tasks({
             end: browserSync ? [browserSync.stream()] : undefined,
         });
     },
+
+    "concat-css": async () => {
+        let [
+            { default: concat },
+
+            { default: postcss },
+            { default: autoprefixer },
+            { default: csso },
+            { default: purge },
+        ] = await Promise.all([
+            import("gulp-concat"),
+
+            import("gulp-postcss"),
+            import("autoprefixer"),
+            import("postcss-csso"),
+            import("@fullhuman/postcss-purgecss"),
+        ]);
+
+        return stream(`${cssFolder}/*.css`,
+            {
+                pipes: [
+                    // Concat all files
+                    concat("app.min.css"),
+
+                    postcss([
+                        // Purge, Prefix & Compress CSS
+                        purge({
+                            mode: "all",
+                            content: [`${pugFolder}/**/*.pug`],
+
+                            safelist: [
+                                "min-h-400",
+                                "min-h-500",
+                                "searching",
+                                // "focus",
+                                /-webkit-scrollbar/,
+                                /active/,
+                                /show/,
+                                /hide/,
+                                /light/,
+                                /dark/,
+                            ],
+                            keyframes: false,
+                            fontFace: false,
+                            defaultExtractor: (content) => {
+                                // Capture as liberally as possible, including things like `h-(screen-1.5)`
+                                const broadMatches =
+                                    content.match(/[^<>"'`\s]*[^<>"'`\s:]/g) ||
+                                    []; // Capture classes within other delimiters like .block(class="w-1/2") in Pug
+
+                                const innerMatches =
+                                    content.match(
+                                        /[^<>"'`\s.(){}\[\]#=%]*[^<>"'`\s.(){}\[\]#=%:]/g
+                                    ) || [];
+                                return broadMatches.concat(innerMatches);
+                            },
+                        }),
+                        csso(),
+                        autoprefixer({
+                            overrideBrowserslist: ["defaults"],
+                        }),
+                    ]),
+                ],
+                dest: cssFolder,
+            })
+    }
 });
 
 // JS tasks
@@ -468,22 +534,10 @@ task("inline", async () => {
         { default: minifyJSON },
         { default: querySelector },
         { default: posthtml },
-        { default: concat },
-
-        { default: postcss },
-        { default: autoprefixer },
-        { default: csso },
-        { default: purge },
     ] = await Promise.all([
         import("gulp-minify-inline-json"),
         import("posthtml-match-helper"),
         import("gulp-posthtml"),
-        import("gulp-concat"),
-
-        import("gulp-postcss"),
-        import("autoprefixer"),
-        import("postcss-csso"),
-        import("@fullhuman/postcss-purgecss"),
     ]);
 
     return streamList([
@@ -519,56 +573,7 @@ task("inline", async () => {
                 ],
                 dest: htmlFolder,
             },
-        ],
-        [
-            `${cssFolder}/*.css`,
-            {
-                pipes: [
-                    // Concat all files
-                    concat("app.min.css"),
-
-                    postcss([
-                        // Purge, Prefix & Compress CSS
-                        purge({
-                            mode: "all",
-                            content: [`${pugFolder}/**/*.pug`],
-
-                            safelist: [
-                                "min-h-400",
-                                "min-h-500",
-                                "searching",
-                                // "focus",
-                                /-webkit-scrollbar/,
-                                /active/,
-                                /show/,
-                                /hide/,
-                                /light/,
-                                /dark/,
-                            ],
-                            keyframes: false,
-                            fontFace: false,
-                            defaultExtractor: (content) => {
-                                // Capture as liberally as possible, including things like `h-(screen-1.5)`
-                                const broadMatches =
-                                    content.match(/[^<>"'`\s]*[^<>"'`\s:]/g) ||
-                                    []; // Capture classes within other delimiters like .block(class="w-1/2") in Pug
-
-                                const innerMatches =
-                                    content.match(
-                                        /[^<>"'`\s.(){}\[\]#=%]*[^<>"'`\s.(){}\[\]#=%:]/g
-                                    ) || [];
-                                return broadMatches.concat(innerMatches);
-                            },
-                        }),
-                        csso(),
-                        autoprefixer({
-                            overrideBrowserslist: ["defaults"],
-                        }),
-                    ]),
-                ],
-                dest: cssFolder,
-            },
-        ],
+        ]
     ]);
 });
 
@@ -637,7 +642,7 @@ task("watch", async () => {
     );
     watch(`${sassFolder}/**/*.scss`, series(`app-css`));
     watch(
-        [`${sassFolder}/tailwind.css`, `./tailwind.js`, 
+        [`${sassFolder}/tailwind.css`, `./tailwind.js`,
         `${pugFolder}/**/*.pug`],
         { delay: 100 },
         series(`tailwind-css`)
@@ -659,7 +664,8 @@ task(
     series(
         "clean",
         parallelFn("html", "app-css", "js", "assets"),
-        parallelFn("tailwind-css", "indexer", "inline", "optimize")
+        parallelFn("tailwind-css", "indexer", "inline", "optimize"),
+        "concat-css"
     )
 );
 task(
