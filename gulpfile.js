@@ -245,7 +245,7 @@ tasks({
                         // Purge, Prefix & Compress CSS
                         purge({
                             mode: "all",
-                            content: [`${pugFolder}/**/*.pug`],
+                            content: [`${htmlFolder}/**/*.html`],
 
                             safelist: [
                                 "min-h-400",
