@@ -96,7 +96,7 @@ tasks({
         for (; i < len; i++) {
             let next = i + 1 < len ? values[i + 1] : values[0];
             let service = values[i];
-            let { pageURL } = service;
+            let { pageURL, keywords } = service;
             let page = stream(`${pugFolder}/layouts/service.pug`, {
                 opts: { ignoreInitial: false },
                 pipes: [
@@ -110,6 +110,7 @@ tasks({
                                 len,
                                 next,
                                 service,
+                                keywords,
                                 icons,
                                 jamstack,
                             },

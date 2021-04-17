@@ -50,7 +50,7 @@ html(lang="en")
 
     -
       page = Object.assign({}, defaults, page, {
-        keywords: `${defaults.keywords}${"keywords" in page ? (", " + page.keywords) : ""}`
+        keywords: ("keywords" in self) ? self.keywords : (("keywords" in page) ? page.keywords : defaults.keywords)
       });
 
 

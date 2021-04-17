@@ -8,14 +8,14 @@ specifiers:
   del: ^6.0.0
   dotenv: ^8.2.0
   es6-promise: ^4.2.8
-  esbuild: ^0.11.8
+  esbuild: ^0.11.12
   fancy-log: ^1.3.3
   fast-stringify: ^2.0.0
   fs-extra: ^9.1.0
   fuzzysort: ^1.1.4
   gulp: ^4.0.2
   gulp-concat: ^2.6.1
-  gulp-esbuild: ^0.7.2
+  gulp-esbuild: ^0.7.4
   gulp-minify-inline-json: ^1.4.2
   gulp-plumber: ^1.2.1
   gulp-postcss: ^9.0.0
@@ -30,11 +30,11 @@ specifiers:
   plugin-error: ^1.0.1
   postcss: ^8.2.10
   postcss-csso: ^5.0.1
-  posthtml: ^0.15.1
+  posthtml: ^0.15.2
   posthtml-match-helper: ^1.0.1
   pretty-bytes: ^5.6.0
   replace-ext: ^2.0.0
-  sass: ^1.32.8
+  sass: ^1.32.10
   strip-ansi: ^6.0.0
   tailwindcss: ^2.1.1
   through2: ^4.0.2
@@ -56,12 +56,12 @@ devDependencies:
   chalk: 4.1.0
   del: 6.0.0
   dotenv: 8.2.0
-  esbuild: 0.11.8
+  esbuild: 0.11.12
   fancy-log: 1.3.3
   fs-extra: 9.1.0
   gulp: 4.0.2
   gulp-concat: 2.6.1
-  gulp-esbuild: 0.7.2
+  gulp-esbuild: 0.7.4
   gulp-minify-inline-json: 1.4.2
   gulp-plumber: 1.2.1
   gulp-postcss: 9.0.0_postcss@8.2.10
@@ -76,11 +76,11 @@ devDependencies:
   plugin-error: 1.0.1
   postcss: 8.2.10
   postcss-csso: 5.0.1_postcss@8.2.10
-  posthtml: 0.15.1
-  posthtml-match-helper: 1.0.1_posthtml@0.15.1
+  posthtml: 0.15.2
+  posthtml-match-helper: 1.0.1_posthtml@0.15.2
   pretty-bytes: 5.6.0
   replace-ext: 2.0.0
-  sass: 1.32.8
+  sass: 1.32.10
   strip-ansi: 6.0.0
   tailwindcss: 2.1.1_02ae6d0a5709fa7b5d38be2fad8eebc6
   through2: 4.0.2
@@ -498,8 +498,8 @@ packages:
     peerDependencies:
       postcss: ^8.1.0
     dependencies:
-      browserslist: 4.16.3
-      caniuse-lite: 1.0.30001208
+      browserslist: 4.16.4
+      caniuse-lite: 1.0.30001209
       colorette: 1.2.2
       fraction.js: 4.0.13
       normalize-range: 0.1.2
@@ -703,14 +703,14 @@ packages:
       - utf-8-validate
     dev: true
 
-  /browserslist/4.16.3:
-    resolution: {integrity: sha512-vIyhWmIkULaq04Gt93txdh+j02yX/JzlyhLYbV3YQCn/zvES3JnY7TifHHvvr1w5hTDluNKMkV05cs4vy8Q7sw==}
+  /browserslist/4.16.4:
+    resolution: {integrity: sha512-d7rCxYV8I9kj41RH8UKYnvDYCRENUlHRgyXy/Rhr/1BaeLGfiCptEdFE8MIrvGfWbBFNjVYx76SQWvNX1j+/cQ==}
     engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
     hasBin: true
     dependencies:
-      caniuse-lite: 1.0.30001208
+      caniuse-lite: 1.0.30001209
       colorette: 1.2.2
-      electron-to-chromium: 1.3.712
+      electron-to-chromium: 1.3.717
       escalade: 3.1.1
       node-releases: 1.1.71
     dev: true
@@ -798,8 +798,8 @@ packages:
     engines: {node: '>=6'}
     dev: true
 
-  /caniuse-lite/1.0.30001208:
-    resolution: {integrity: sha512-OE5UE4+nBOro8Dyvv0lfx+SRtfVIOM9uhKqFmJeUbGriqhhStgp1A0OyBpgy3OUF8AhYCT+PVwPC1gMl2ZcQMA==}
+  /caniuse-lite/1.0.30001209:
+    resolution: {integrity: sha512-2Ktt4OeRM7EM/JaOZjuLzPYAIqmbwQMNnYbgooT+icoRGrKOyAxA1xhlnotBD1KArRSPsuJp3TdYcZYrL7qNxA==}
     dev: true
 
   /center-align/0.1.3:
@@ -1346,7 +1346,7 @@ packages:
     resolution: {integrity: sha512-Pv2ZluG5ife96udGgEDovOOOA5UELkltfJpnIExPrAk1LTvecolUGn6lIaoLh86d83GiB86CjzciMd9BuRB71Q==}
     dependencies:
       domelementtype: 2.2.0
-      domhandler: 4.1.0
+      domhandler: 4.2.0
       entities: 2.2.0
     dev: true
 
@@ -1364,15 +1364,8 @@ packages:
       domelementtype: 1.3.1
     dev: true
 
-  /domhandler/3.3.0:
-    resolution: {integrity: sha512-J1C5rIANUbuYK+FuFL98650rihynUOEzRLxW+90bKZRWB6A1X1Tf82GxR1qAWLyfNPRvjqfip3Q5tdYlmAa9lA==}
-    engines: {node: '>= 4'}
-    dependencies:
-      domelementtype: 2.2.0
-    dev: true
-
-  /domhandler/4.1.0:
-    resolution: {integrity: sha512-/6/kmsGlMY4Tup/nGVutdrK9yQi4YjWVcVeoQmixpzjOUK1U7pQkvAPHBJeUxOgxF0J8f8lwCJSlCfD0V4CMGQ==}
+  /domhandler/4.2.0:
+    resolution: {integrity: sha512-zk7sgt970kzPks2Bf+dwT/PLzghLnsivb9CcxkvR8Mzr66Olr0Ofd8neSbglHJHaHa2MadfoSdNlKYAaafmWfA==}
     engines: {node: '>= 4'}
     dependencies:
       domelementtype: 2.2.0
@@ -1385,12 +1378,12 @@ packages:
       domelementtype: 1.3.1
     dev: true
 
-  /domutils/2.5.2:
-    resolution: {integrity: sha512-MHTthCb1zj8f1GVfRpeZUbohQf/HdBos0oX5gZcQFepOZPLLRyj6Wn7XS7EMnY7CVpwv8863u2vyE83Hfu28HQ==}
+  /domutils/2.6.0:
+    resolution: {integrity: sha512-y0BezHuy4MDYxh6OvolXYsH+1EMGmFbwv5FKW7ovwMG6zTPWqNPq3WF9ayZssFq+UlKdffGLbOEaghNdaOm1WA==}
     dependencies:
       dom-serializer: 1.3.1
       domelementtype: 2.2.0
-      domhandler: 4.1.0
+      domhandler: 4.2.0
     dev: true
 
   /dotenv/8.2.0:
@@ -1436,8 +1429,8 @@ packages:
     resolution: {integrity: sha1-WQxhFWsK4vTwJVcyoViyZrxWsh0=}
     dev: true
 
-  /electron-to-chromium/1.3.712:
-    resolution: {integrity: sha512-3kRVibBeCM4vsgoHHGKHmPocLqtFAGTrebXxxtgKs87hNUzXrX2NuS3jnBys7IozCnw7viQlozxKkmty2KNfrw==}
+  /electron-to-chromium/1.3.717:
+    resolution: {integrity: sha512-OfzVPIqD1MkJ7fX+yTl2nKyOE4FReeVfMCzzxQS+Kp43hZYwHwThlGP+EGIZRXJsxCM7dqo8Y65NOX/HP12iXQ==}
     dev: true
 
   /emoji-regex/8.0.0:
@@ -1549,8 +1542,8 @@ packages:
       es6-symbol: 3.1.3
     dev: true
 
-  /esbuild/0.11.8:
-    resolution: {integrity: sha512-dUZj5etA0e+SChqRMswgUj8TAj5ay7z06/BD32t0pRWgMDh8S/NTW7e7O1jLVIDeAECsRXkIzG2o+jpBwchq7w==}
+  /esbuild/0.11.12:
+    resolution: {integrity: sha512-c8cso/1RwVj+fbDvLtUgSG4ZJQ0y9Zdrl6Ot/GAjyy4pdMCHaFnDMts5gqFnWRPLajWtEnI+3hlET4R9fVoZng==}
     hasBin: true
     requiresBuild: true
     dev: true
@@ -2053,10 +2046,11 @@ packages:
       vinyl: 2.2.1
     dev: true
 
-  /gulp-esbuild/0.7.2:
-    resolution: {integrity: sha512-iu9jth3UJa1nOxunldF78JApFn+4QCz4Af7POxmAi4TRbyTrtQOlJGSW33qnJKKUiShQbhV7PHu0TJXOhcGihg==}
+  /gulp-esbuild/0.7.4:
+    resolution: {integrity: sha512-6fN3quPZ0DD+hjoXnR1g/ZQcS1wZIyTkLA4MZ3u+1uFCFG9B4vbknX2l1PvuHyIDvd1UXpmBoxp7iT9c96VfNg==}
     engines: {node: '>=8.6.0'}
     dependencies:
+      esbuild: 0.11.12
       plugin-error: 1.0.1
       vinyl: 2.2.1
     dev: true
@@ -2281,12 +2275,12 @@ packages:
       readable-stream: 3.6.0
     dev: true
 
-  /htmlparser2/5.0.1:
-    resolution: {integrity: sha512-vKZZra6CSe9qsJzh0BjBGXo8dvzNsq/oGvsjfRdOrrryfeD9UOBEEQdeoqCRmKZchF5h2zOBMQ6YuQ0uRUmdbQ==}
+  /htmlparser2/6.1.0:
+    resolution: {integrity: sha512-gyyPk6rgonLFEDGoeRgQNaEUvdJ4ktTmmUh/h2t7s+M8oPpIPxgNACWa+6ESR57kXstwqPiCut0V8NRpcwgU7A==}
     dependencies:
       domelementtype: 2.2.0
-      domhandler: 3.3.0
-      domutils: 2.5.2
+      domhandler: 4.2.0
+      domutils: 2.6.0
       entities: 2.2.0
     dev: true
 
@@ -3519,12 +3513,12 @@ packages:
       cosmiconfig: 2.2.2
     dev: true
 
-  /posthtml-match-helper/1.0.1_posthtml@0.15.1:
+  /posthtml-match-helper/1.0.1_posthtml@0.15.2:
     resolution: {integrity: sha1-RRJT3o5YRKNI6WOtXt13aesSlRM=}
     peerDependencies:
       posthtml: '>=0.5.0'
     dependencies:
-      posthtml: 0.15.1
+      posthtml: 0.15.2
     dev: true
 
   /posthtml-parser/0.4.2:
@@ -3533,11 +3527,11 @@ packages:
       htmlparser2: 3.10.1
     dev: true
 
-  /posthtml-parser/0.6.0:
-    resolution: {integrity: sha512-5ffwKQNgtVHdhZniWxu+1ryvaZv5l25HPLUV6W5xy5nYVWMXtvjtwRnbSpfbKFvbyl7XI+d4AqkjmonkREqnXA==}
-    engines: {node: '>=10.0.0'}
+  /posthtml-parser/0.7.2:
+    resolution: {integrity: sha512-LjEEG/3fNcWZtBfsOE3Gbyg1Li4CmsZRkH1UmbMR7nKdMXVMYI3B4/ZMiCpaq8aI1Aym4FRMMW9SAOLSwOnNsQ==}
+    engines: {node: '>=10'}
     dependencies:
-      htmlparser2: 5.0.1
+      htmlparser2: 6.1.0
     dev: true
 
   /posthtml-render/1.3.1:
@@ -3553,11 +3547,11 @@ packages:
       posthtml-render: 1.3.1
     dev: true
 
-  /posthtml/0.15.1:
-    resolution: {integrity: sha512-QSnUnvnnRv+wt7T9igqNG7GPcc+ZsbX93X+9aPldzgiuQfqIXTbnD47FY8pAtq4gjB9QZrDadDuG8jusmOPpYA==}
+  /posthtml/0.15.2:
+    resolution: {integrity: sha512-YugEJ5ze/0DLRIVBjCpDwANWL4pPj1kHJ/2llY8xuInr0nbkon3qTiMPe5LQa+cCwNjxS7nAZZTp+1M+6mT4Zg==}
     engines: {node: '>=10.0.0'}
     dependencies:
-      posthtml-parser: 0.6.0
+      posthtml-parser: 0.7.2
       posthtml-render: 1.3.1
     dev: true
 
@@ -3984,8 +3978,8 @@ packages:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
     dev: true
 
-  /sass/1.32.8:
-    resolution: {integrity: sha512-Sl6mIeGpzjIUZqvKnKETfMf0iDAswD9TNlv13A7aAF3XZlRPMq4VvJWBC2N2DXbp94MQVdNSFG6LfF/iOXrPHQ==}
+  /sass/1.32.10:
+    resolution: {integrity: sha512-Nx0pcWoonAkn7CRp0aE/hket1UP97GiR1IFw3kcjV3pnenhWgZEWUf0ZcfPOV2fK52fnOcK3JdC/YYZ9E47DTQ==}
     engines: {node: '>=8.9.0'}
     hasBin: true
     dependencies:
