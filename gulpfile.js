@@ -302,40 +302,6 @@ tasks({
             dest: jsFolder, // Output
         });
     },
-    "optimize": async () => {
-        let [
-            { default: typescript },
-            { default: terser },
-        ] = await Promise.all([
-            import("gulp-typescript"),
-            import("gulp-terser"),
-        ]);
-
-        return stream([`${jsFolder}/*.js`, `!${jsFolder}/modern.min.js`], {
-            pipes: [
-                // Support for es5
-                typescript({
-                    target: "ES5",
-                    allowJs: true,
-                    checkJs: false,
-                    noEmit: true,
-                    noEmitOnError: true,
-                    sourceMap: false,
-                    declaration: false,
-                    isolatedModules: true,
-                }),
-
-                // Minify
-                terser({
-                    keep_fnames: false, // change to true here
-                    toplevel: true,
-                    compress: false,
-                    ecma: 5,
-                }),
-            ],
-            dest: jsFolder, // Output
-        });
-    },
     js: parallelFn(`modern-js`, dev ? null : `legacy-js`, `other-js`),
 });
 
