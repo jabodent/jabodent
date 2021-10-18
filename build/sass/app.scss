@@ -954,6 +954,10 @@ img {
         border-color: white;
     }
 
+    &-btn.pause &-mouse:before {
+        animation-play-state: paused;
+    }
+
     &-mouse {
         $height: 50px;
 
@@ -969,8 +973,9 @@ img {
 
         &:before {
             $x: 0; // -50%;
+            $x: -12.5%;
 
-            // animation: scrolldown 1.5s ease-out infinite;
+            animation: scrolldown 1.5s ease-out infinite;
             margin: 8px auto;
             transform: translate($x, 0) scaleY(1);
             background-color: currentColor;
@@ -990,7 +995,7 @@ img {
                     transform: translate($x, 0) scaleY(1);
                 }
                 50% {
-                    transform: translate($x, ($height / 2) - 10px) scaleY(0);
+                    transform: translate($x, ($height * 0.5) - 10px) scaleY(0);
                 }
                 50.01%,
                 70% {

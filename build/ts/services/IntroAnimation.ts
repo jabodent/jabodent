@@ -1,4 +1,5 @@
-import { Service, animate } from "@okikio/native";
+import { Service } from "@okikio/native";
+import { animate } from "@okikio/animate";
 import { toArr } from "../toArr";
 
 export class IntroAnimation extends Service {
@@ -27,7 +28,6 @@ export class IntroAnimation extends Service {
     }
 
     public newPage() {
-
         this.init();
         this.prepareToShow();
     }
@@ -67,23 +67,32 @@ export class IntroAnimation extends Service {
     }
 
     public prepareToShow() {
-        for (let el of this.entries) {
-            (el as HTMLElement).style.opacity = "0";
+        if (window.scrollY + 60 <= 170) {
+            for (let el of this.entries) {
+                (el as HTMLElement).style.opacity = "0";
+            }
         }
     }
 
     public async show() {
-        return await animate({
-            target: this.entries as HTMLElement[],
-            opacity: [0, 1],
-            delay(i: number) {
-                return 300 * (i);
-            },
-            onfinish(el) {
+        let count = 0;
+        if (window.scrollY + 60 <= 170) {
+            return await animate({
+                target: this.entries as HTMLElement[],
+                translateY: (i, len, target) => {
+                    return JSON.parse(target.getAttribute("data-translateY") ?? "[20, 0]");
+                },
+                opacity: [0, 1],
+                delay(i: number, tot, target) {
+                    if (target.getAttribute("data-skip-intro-delay") !== "true") count ++;
+                    return 300 * (count) + (Number(target.getAttribute("data-delay")) || 0);
+                },
+                onfinish(el) {
                     el.style.opacity = "1";
-            },
-            easing: "ease-out",
-            duration: 650,
-        });
+                },
+                easing: "ease",
+                duration: 650,
+            });
+        }
     }
 }

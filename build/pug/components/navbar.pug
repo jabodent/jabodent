@@ -7,8 +7,8 @@ mixin navbar(page)
     .h-full.w-full.max-w-screen-lg.flex.mx-auto.z-5(class="2xl:max-w-screen-xl")
       +link({
         href: "/",
-        class: "navbar-height navbar-logo navbar-link cursor-pointer relative z-10"
-      })
+        class: "navbar-height navbar-logo navbar-link cursor-pointer relative z-10 intro-animation"
+      })(data-translateY="[-20, 0]")
         .flex
           +icon("jabodent")(class="self-center mr-4")
           span Jabodent
@@ -37,7 +37,7 @@ mixin navbar(page)
             href: val.href,
             class: val.class || `navbar-link navbar-item ${new RegExp(val.data_path, "i").test(page.url) ? "active" : ""}`,
             content: val.content
-          })(data-path=val.data_path)
+          })(data-path=val.data_path class="intro-animation" data-translateY="[-20, 0]" data-skip-intro-delay=`${i == 0 ? "false" : "true"}` data-delay=`${i * 300}`)
 
         //- +link({
         //-   href: "/404",
@@ -45,7 +45,7 @@ mixin navbar(page)
         //-   content: "Our Blog"
         //- })
 
-      section.navbar-height.flex.w-full.whitespace-nowrap.relative
+      section.navbar-height.flex.w-full.whitespace-nowrap.relative.intro-animation(data-translateY="[0, 0]")
         .flex-grow
         //- +link({
         //-   href: "/404",

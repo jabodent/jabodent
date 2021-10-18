@@ -15,8 +15,8 @@ block hero
 
   section.py-24.bg-primary.pb-40
     .text-black.mx-auto.max-w-3xl.px-5.mt-5.w-full
-      h1.h1.text-3xl.font-bold.mb-4.text-center.layer.intro-animation Our Services
-      h2.text-2xl.font-thin.leading-10.intro-animation
+      h1.h1.text-3xl.font-bold.mb-4.text-center.layer.intro-animation(data-translateY="[0, 0]") Our Services
+      h2.text-2xl.font-thin.leading-10.intro-animation(data-translateY="[0, 0]")
         span We offer a total of #{services.length} different and distinct services ranging from being Dry Rock Consultants to Inclining Experiments.
         br
         br
@@ -29,7 +29,6 @@ block content
         if index < 4
           +card(service, index)
 
-  section
     section.theme-bg.relative.px-5.mx-auto.w-full.max-w-screen-lg(class="2xl:max-w-screen-xl")
       .row
         each service, index in services
@@ -39,8 +38,10 @@ block content
     //- section.bg-primary
     //-   +contact
 
-    +back-to-top
+    section.pt-20.pb-6
+      +back-to-top
 
 block footer
-  +back-to-top
+  //- +back-to-top
+
   +footer

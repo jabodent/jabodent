@@ -1,4 +1,5 @@
-import { ITransition, ITransitionData, animate } from "@okikio/native";
+import type { ITransition, ITransitionData } from "@okikio/native";
+import { animate } from "@okikio/animate";
 
 //== Transitions
 export const Fade: ITransition = {

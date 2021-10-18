@@ -1,18 +1,20 @@
-const chalk = require("chalk");
-const PluginError = require("plugin-error");
-const replaceExtension = require("replace-ext");
-const stripAnsi = require("strip-ansi");
-const through = require("through2");
-const clonedeep = require("lodash/cloneDeep");
-const path = require("path");
-const applySourceMap = require("vinyl-sourcemaps-apply");
-const sass = require("sass");
+import pkg from "chalk";
+const { underline } = pkg;
 
-const gulp = require("gulp");
-const { src, dest, parallel, task, series } = gulp;
+import PluginError from "plugin-error";
+import replaceExtension from "replace-ext";
+import stripAnsi from "strip-ansi";
+import { obj as _obj } from "through2";
+import clonedeep from "lodash.clonedeep";
+import { basename, extname, dirname, join, relative } from "path";
+import applySourceMap from "vinyl-sourcemaps-apply";
+import sass from "sass";
+
+import gulp from "gulp";
+export const { src, dest, parallel, task, series, watch } = gulp;
 
 // Streamline Gulp Tasks
-const stream = (_src, _opt = {}) => {
+export const stream = (_src, _opt = {}) => {
     return new Promise((resolve) => {
         let _end = _opt.end;
         let host =
@@ -49,7 +51,7 @@ const stream = (_src, _opt = {}) => {
 };
 
 // A list of streams
-const streamList = (...args) => {
+export const streamList = (...args) => {
     return Promise.all(
         (Array.isArray(args[0]) ? args[0] : args).map((_stream) => {
             return Array.isArray(_stream) ? stream(..._stream) : _stream;
@@ -58,34 +60,34 @@ const streamList = (...args) => {
 };
 
 // A list of gulp tasks
-const tasks = (list) => {
+export const tasks = (list) => {
     let entries = Object.entries(list);
     for (let [name, fn] of entries) {
         task(name, (...args) => fn(...args));
     }
 };
 
-const parallelFn = (...args) => {
+export const parallelFn = (...args) => {
     let tasks = args.filter((x) => x !== undefined && x !== null);
     return function parallelrun(done) {
         return parallel(...tasks)(done);
     };
 };
 
-const seriesFn = (...args) => {
+export const seriesFn = (...args) => {
     let tasks = args.filter((x) => x !== undefined && x !== null);
     return function seriesrun(done) {
         return series(...tasks)(done);
     };
 };
 
-const PLUGIN_NAME = "gulp-sass";
+export const PLUGIN_NAME = "gulp-sass";
 
 //////////////////////////////
 // Main Gulp Sass function
 //////////////////////////////
-const gulpSass = (options, sync) =>
-    through.obj((file, enc, cb) => {
+export const gulpSass = (options, sync) =>
+    _obj((file, enc, cb) => {
         // eslint-disable-line consistent-return
         if (file.isNull()) {
             return cb(null, file);
@@ -95,7 +97,7 @@ const gulpSass = (options, sync) =>
             return cb(new PluginError(PLUGIN_NAME, "Streaming not supported"));
         }
 
-        if (path.basename(file.path).indexOf("_") === 0) {
+        if (basename(file.path).indexOf("_") === 0) {
             return cb();
         }
 
@@ -111,7 +113,7 @@ const gulpSass = (options, sync) =>
         opts.file = file.path;
 
         // Ensure `indentedSyntax` is true if a `.sass` file
-        if (path.extname(file.path) === ".sass") {
+        if (extname(file.path) === ".sass") {
             opts.indentedSyntax = true;
         }
 
@@ -124,7 +126,7 @@ const gulpSass = (options, sync) =>
             opts.includePaths = [];
         }
 
-        opts.includePaths.unshift(path.dirname(file.path));
+        opts.includePaths.unshift(dirname(file.path));
 
         // Generate Source Maps if plugin source-map present
         if (file.sourceMap) {
@@ -152,7 +154,7 @@ const gulpSass = (options, sync) =>
                 // Grab the base file name that's being worked on
                 sassFileSrc = file.relative;
                 // Grab the path portion of the file that's being worked on
-                sassFileSrcPath = path.dirname(sassFileSrc);
+                sassFileSrcPath = dirname(sassFileSrc);
                 if (sassFileSrcPath) {
                     // Prepend the path to all files in the sources array except the file that's being worked on
                     sourceFileIndex = sassMap.sources.indexOf(sassMapFile);
@@ -160,7 +162,7 @@ const gulpSass = (options, sync) =>
                         // eslint-disable-line arrow-body-style
                         return index === sourceFileIndex
                             ? source
-                            : path.join(sassFileSrcPath, source);
+                            : join(sassFileSrcPath, source);
                     });
                 }
 
@@ -191,9 +193,9 @@ const gulpSass = (options, sync) =>
         const errorM = (error) => {
             const filePath =
                 (error.file === "stdin" ? file.path : error.file) || file.path;
-            const relativePath = path.relative(process.cwd(), filePath);
+            const relativePath = relative(process.cwd(), filePath);
             const message = [
-                chalk.underline(relativePath),
+                underline(relativePath),
                 error.formatted,
             ].join("\n");
 
@@ -249,7 +251,7 @@ gulpSass.logError = function logError(error) {
 //////////////////////////////
 gulpSass.compiler = sass;
 
-module.exports = {
+export default {
     ...gulp,
     gulp,
     gulpSass,

@@ -17,27 +17,29 @@ block hero
     .hero-overlay.absolute.top-0.left-0.h-full.w-full.loaded
     .relative.flex.flex-col.h-full.justify-center.text-white.z-5
       section.self-center.text-center.px-5
-        h1.font-bold.font-title.tracking-wider.layer(class=" lt-sm:text-5xl sm:text-4.5xl md:text-5xl lg:text-6xl").intro-animation Jabodent
-          span.hidden(class="sm:inline")  Offshore Consultants
-        h2(class="md:text-2xl lt-md:text-lg w-full max-w-screen-sm m-auto md:mt-5 px-6 sm:px-24 md:leading-9").leading-7.pt-3.intro-animation Offshore Consultants that deliver. Our moto is Integrity, Innovation & Excellence.
-        button.no-tap-highlight.mb-5.scroll-btn.cursor-pointer.scroll.text-secondary.z-10.border-2.border-dashed.border-transparent.rounded.intro-animation(class="focus:outline-none py-2 learn-more" type="button" role="button")
-          .scroll-mouse
-          .text-sm.pt-2.font-normal.tracking-widest.uppercase scroll
+        div.intro-animation(data-translateY="[0, 0]" data-delay="800")
+          h1.font-bold.font-title.tracking-wider.layer(class="lt-sm:text-5xl sm:text-4.5xl md:text-5xl lg:text-6xl") Jabodent
+            span.hidden(class="sm:inline")  Offshore Consultants
+          h2(class="md:text-2xl lt-md:text-lg w-full max-w-screen-sm m-auto md:mt-5 px-6 sm:px-24 md:leading-9").leading-7.pt-3 Offshore Consultants that deliver. Our moto is Integrity, Innovation & Excellence.
+        div.intro-animation(class="transform translate-y-0 absolute w-full left-0 bottom-0" data-translateY="[20, 0]")
+          button.no-tap-highlight.mb-5.scroll-btn.cursor-pointer.scroll.text-secondary.z-10.border-2.border-dashed.border-transparent.rounded(class="focus:outline-none py-2 learn-more" type="button" role="button")
+            .scroll-mouse
+            .text-sm.pt-2.font-normal.tracking-widest.uppercase scroll
 
   section.bg-black.text-white.w-full.scroll-point
-    .px-5.mx-auto.w-full.max-w-screen-md.py-24(class="lt-md:py-12 2xl:max-w-screen-lg")
-      h3.text-2xl.mb-6.font-bold.intro-animation About Us
-      p.leading-8.text-lg.intro-animation We are an independent marine specialist organization inspired to serve the Marine Oil and Gas communities with reliable and consistent delivery.
-      .mt-16.intro-animation
+    .px-5.mx-auto.w-full.max-w-screen-md.py-24(class="lt-md:py-12 2xl:max-w-screen-lg intro-animation")
+      h3.text-2xl.mb-6.font-bold About Us
+      p.leading-8.text-lg We are an independent marine specialist organization inspired to serve the Marine Oil and Gas communities with reliable and consistent delivery.
+      .mt-16
         span.text-lg.text-secondary
           +learn-more("/about.html", "Learn why you can trust us to deliver.")
 
 
 block content
   section.theme-surface.theme-text
-    .px-5.pt-8.mx-auto.w-full.max-w-screen-md(class="md:pt-24 2xl:max-w-screen-lg").intro-animation
-      h3.text-2xl.mb-6.font-bold.intro-animation Mission & Vision
-      p.leading-8.text-lg.intro-animation Our Vision is to be a leading African Marine, Oil and Gas player with global brand visibility by the year 2023. Our Mission is to deliver customer centric, innovative, well priced services.
+    .px-5.pt-8.mx-auto.w-full.max-w-screen-md(class="md:pt-24 2xl:max-w-screen-lg")
+      h3.text-2xl.mb-6.font-bold Mission & Vision
+      p.leading-8.text-lg Our Vision is to be a leading African Marine, Oil and Gas player with global brand visibility by the year 2023. Our Mission is to deliver customer centric, innovative, well priced services.
 
     .text-black.flex.w-full.pt-12
       .flex-grow

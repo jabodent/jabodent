@@ -42,6 +42,24 @@ try {
     let wait = false;
     let raf: number | void;
 
+    const scrollBtnInView = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          // Each entry describes an intersection change for one observed
+          // target element:
+          //   entry.boundingClientRect
+          //   entry.intersectionRatio
+          //   entry.intersectionRect
+          //   entry.isIntersecting
+          //   entry.rootBounds
+          //   entry.target
+          //   entry.time
+        //   console.log(entry.isIntersecting)
+          entry.target.classList.toggle("pause", !entry.isIntersecting);
+        });
+    }, {
+        threshold: Array.from(Array(101), (_, i) => i / 100)
+    })
+
     const ScrollEventListener = () => {
         if (!wait) {
             wait = true;
@@ -57,6 +75,8 @@ try {
     };
 
     const ScrollToTopEventListener = () => {
+            
+        console.log("Scroll to top", toTopEl)
         window.scroll({
             top: 0,
             behavior: "smooth",
@@ -93,32 +113,35 @@ try {
 
 
         toTopEl = document.querySelector(".scrollto-top");
-        if (toTopEl)
+        if (toTopEl) {
             toTopEl.addEventListener("click", ScrollToTopEventListener);
+        }
 
         scrollDownEl = document.querySelector(".scroll-btn");
         if (scrollDownEl) {
             elToScrollTo = document.querySelector(".scroll-point");
             scrollDownEl.addEventListener("click", ScrollDownEventListener);
+            scrollBtnInView.observe(scrollDownEl);
         }
     };
 
     const destroy = () => {
         if (toTopEl) {
             toTopEl.removeEventListener("click", ScrollToTopEventListener);
-            toTopEl = undefined;
+            toTopEl = null;
         }
 
         if (scrollDownEl) {
             scrollDownEl.removeEventListener("click", ScrollDownEventListener);
+            scrollBtnInView.unobserve(scrollDownEl);
 
-            scrollDownEl = undefined;
-            elToScrollTo = undefined;
+            scrollDownEl = null;
+            elToScrollTo = null;
         }
 
         while (layers.length) layers.pop();
-        layers = undefined;
-        layer = undefined;
+        layers = null;
+        layer = null;
         wait = false;
     };
 

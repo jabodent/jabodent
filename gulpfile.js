@@ -1,24 +1,13 @@
 const mode = process.argv.includes("--watch") ? "watch" : "build";
 
-const {
-    gulpSass,
-    watch,
-    task,
-    tasks,
-    series,
-    parallel,
-    seriesFn,
-    parallelFn,
-    stream,
-    streamList,
-} = require("./util");
+import { gulpSass, watch, task, tasks, series, parallel, seriesFn, parallelFn, stream, streamList } from "./util.js";
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
 
-const dotenv =
-    "jamstack" in process.env || "dev" in process.env
-        ? process.env
-        : require("dotenv");
-if (typeof dotenv.config === "function") dotenv.config();
+import { config } from "dotenv";
+config();
 
+const __dirname = import.meta.url;
 const env = process.env;
 const dev = "dev" in env ? env.dev == "true" : false;
 const siteUrl = "siteUrl" in env ? env.siteUrl : "https://jabodent.com";
@@ -43,8 +32,8 @@ const htmlFolder = `${destFolder}`;
 const tsFile = `main.ts`;
 
 // HTML Tasks
-const dataPath = `./data.js`;
-const iconPath = `./icons.js`;
+const dataPath = `./data.cjs`;
+const iconPath = `./icons.cjs`;
 
 const resolve = require.resolve(dataPath);
 const iconResolve = require.resolve(iconPath);
@@ -55,7 +44,7 @@ const pugConfig = {
     self: true,
 };
 
-const rename = require("gulp-rename");
+import rename from "gulp-rename";
 tasks({
     "app-html": async () => {
         const [{ default: plumber }, { default: pug }] = await Promise.all([
@@ -174,8 +163,8 @@ tasks({
         return streamList(pages);
     },
     "refresh-require": () => {
-        delete require.cache[resolve];
-        delete require.cache[iconResolve];
+        // require.cache[resolve] = null;
+        // require.cache[iconResolve] = null;
         return Promise.resolve();
     },
 
@@ -207,7 +196,7 @@ tasks({
             { default: tailwind },
         ] = await Promise.all([import("gulp-postcss"), import("tailwindcss")]);
         return stream(`${sassFolder}/tailwind.css`, {
-            pipes: [postcss([tailwind("./tailwind.js")])],
+            pipes: [postcss([tailwind("./tailwind.cjs")])],
             dest: cssFolder,
             end: browserSync ? [browserSync.stream()] : undefined,
         });
@@ -512,7 +501,9 @@ task("inline", async () => {
                             tree.match(
                                 querySelector("link.style-concat"),
                                 (node) => {
-                                    delete node;
+                                    // node = null;
+                                    // delete node;
+                                    return {};
                                 }
                             );
 
