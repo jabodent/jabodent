@@ -7,7 +7,6 @@ const require = createRequire(import.meta.url);
 import { config } from "dotenv";
 config();
 
-const __dirname = import.meta.url;
 const env = process.env;
 const dev = "dev" in env ? env.dev == "true" : false;
 const siteUrl = "siteUrl" in env ? env.siteUrl : "https://jabodent.com";
@@ -241,7 +240,7 @@ tasks({
                     minify: true,
                     sourcemap: true,
                     outfile: "modern.min.js",
-                    target: ["chrome83"],
+                    target: ["es2017"],
                 }),
             ],
             dest: jsFolder, // Output
@@ -383,6 +382,7 @@ task("indexer", async () => {
     ]);
 
     let index = [];
+    const __dirname = path.resolve();
     return streamList([
         [
             [`${htmlFolder}/**/*.html`, `!${htmlFolder}/**/404.html`],

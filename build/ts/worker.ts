@@ -1,11 +1,10 @@
+// import { Promise as EsPromise } from 'es6-promise';
 
-import { Promise as EsPromise } from 'es6-promise';
+// let Promise: any = self.Promise;
+// if (!Promise) { Promise = EsPromise; }
+// self.Promise = Promise;
 
-let Promise: any = self.Promise;
-if (!Promise) { Promise = EsPromise; }
-self.Promise = Promise;
-
-import 'whatwg-fetch';
+// import { fetch } from 'whatwg-fetch';
 
 import { go, highlight } from "fuzzysort";
 import stringify from "fast-stringify";
