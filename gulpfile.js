@@ -223,12 +223,10 @@ tasks({
     "modern-js": async () => {
         let [
             { default: gulpEsBuild, createGulpEsbuild },
-            { default: gzipSize },
-            { default: prettyBytes },
+            { default: size },
         ] = await Promise.all([
             import("gulp-esbuild"),
-            import("gzip-size"),
-            import("pretty-bytes"),
+            import("gulp-size"),
         ]);
 
         let esbuild = mode == "watch" ? createGulpEsbuild() : gulpEsBuild;
@@ -236,21 +234,21 @@ tasks({
             pipes: [
                 // Bundle Modules
                 esbuild({
+                    platform: "browser",
+                    treeShaking: true,
                     bundle: true,
                     minify: true,
                     sourcemap: true,
                     outfile: "modern.min.js",
                     target: ["es2017"],
                 }),
+                size({
+                    gzip: true,
+                    showFiles: true,
+                    showTotal: false,
+                })
             ],
             dest: jsFolder, // Output
-            async end() {
-                console.log(
-                    `=> Gzip size - ${prettyBytes(
-                        await gzipSize.file(`${jsFolder}/modern.min.js`)
-                    )}\n`
-                );
-            },
         });
     },
     "legacy-js": async () => {

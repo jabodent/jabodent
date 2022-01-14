@@ -13,11 +13,11 @@ mixin card(service = {}, index)
       class: `text-white block cursor-pointer group rounded-xl`
     })
       section.card-layout.rounded-lg.relative.overflow-hidden.h-72.bg-overlay(class="outline outline-2 outline-transparent hover:outline-white ")
-        span.intro-animation(data-translateY="[0, 0]")
+        span.intro-animation(data-translateY="[0, 0]" data-skip-intro-delay="true")
           +image(image)
         section.lackluster
           //- +image(image)
         .p-5.left-half.w-full.text-shadow.gra
-          h3.text-xl.mb-3.font-bold.intro-animation(data-translateY="[20, 0]" data-skip-intro-delay="true")= title
+          h3.text-xl.mb-3.font-bold.intro-animation(data-translateY="[20, 0]")= title
           //- (class="group-hover:underline")
-          p.line-clamp.intro-animation(data-translateY="[20, 0]")= description
+          p.line-clamp.intro-animation(data-translateY="[20, 0]" data-skip-intro-delay="true")= description
