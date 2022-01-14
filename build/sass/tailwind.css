@@ -40,3 +40,13 @@ body {
 
     @apply w-full max-w-screen-lg mx-auto;
 }
+
+.quick-list {
+    @apply list-outside list-disc;
+    padding-left: 1em;
+} 
+
+.quick-list li {
+    @apply list-item;
+    padding-left: 0.5em;
+}

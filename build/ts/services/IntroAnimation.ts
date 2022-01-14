@@ -85,13 +85,13 @@ export class IntroAnimation extends Service {
                 opacity: [0, 1],
                 delay(i: number, tot, target) {
                     if (target.getAttribute("data-skip-intro-delay") !== "true") count ++;
-                    return 300 * (count) + (Number(target.getAttribute("data-delay")) || 0);
+                    return 80 * (count) + (Number(target.getAttribute("data-delay")) || 0);
                 },
                 onfinish(el) {
                     el.style.opacity = "1";
                 },
                 easing: "ease",
-                duration: 650,
+                duration: 600,
             });
         }
     }

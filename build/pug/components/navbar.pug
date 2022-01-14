@@ -37,7 +37,7 @@ mixin navbar(page)
             href: val.href,
             class: val.class || `navbar-link navbar-item ${new RegExp(val.data_path, "i").test(page.url) ? "active" : ""}`,
             content: val.content
-          })(data-path=val.data_path class="intro-animation" data-translateY="[-20, 0]" data-skip-intro-delay=`${i == 0 ? "false" : "true"}` data-delay=`${i * 300}`)
+          })(data-path=val.data_path class="intro-animation" data-translateY="[-20, 0]" data-skip-intro-delay=`${i == 0 ? "false" : "true"}` data-delay=`${i * 200}`)
 
         //- +link({
         //-   href: "/404",

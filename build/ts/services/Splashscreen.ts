@@ -22,6 +22,7 @@ export class Splashscreen extends Service {
     public async boot() {
         if (this.rootElement) {
             if (typeof this.rootElement.getAnimations === "function") {
+                let emitted = false;
                 let rootElementAnim = this.rootElement.getAnimations()[0];
                 let overlayElAnim = this.overlayEl.getAnimations()[0];
                 let innerElAnim = this.innerEl.getAnimations()[0];
@@ -32,11 +33,21 @@ export class Splashscreen extends Service {
                     this.rootElement.style.transform = "translateY(100%)";
                     this.rootElement.style.visibility = "hidden";
                     this.rootElement.style.pointerEvents = "none";
-                    this.emitter.emit("AFTER_SPLASHSCREEN_HIDE");
+                    if (!emitted)
+                        this.emitter.emit("AFTER_SPLASHSCREEN_HIDE");
                     rootElementAnimFinish = undefined;
                 };
 
                 if (rootElementAnim) {
+                    console.log(rootElementAnim?.effect?.getComputedTiming())
+                    if ("effect" in rootElementAnim) {
+                        let timing = rootElementAnim?.effect?.getComputedTiming();
+                        setTimeout(() => {
+                            this.emitter.emit("AFTER_SPLASHSCREEN_HIDE");
+                            emitted = true;
+                        }, timing.delay + (timing.activeDuration / 8));
+                    }
+
                     rootElementAnim.onfinish = rootElementAnimFinish;
                 } else { rootElementAnimFinish(); }
 

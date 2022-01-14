@@ -1,10 +1,7 @@
 const destFolder = `public`;
 module.exports = {
     mode: "jit",
-    purge: { 
-        enabled: false,
-        content: [`${destFolder}/**/*.html`]
-    },
+    content: [`${destFolder}/**/*.html`],
     prefix: "",
     important: false,
     separator: ":",
