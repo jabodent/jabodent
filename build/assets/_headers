@@ -15,6 +15,15 @@
   Link: </js/theme.min.js>; rel=preload; as=script
   Link: <https://cdn.polyfill.io>; rel=preconnect; crossorigin
   Link: <https://res.cloudinary.com>; rel=preconnect; crossorigin
+  
+/team/john-a-b-oyedeji.html
+  X-Robots-Tag: index, follow, noimageindex
+  
+/about
+  X-Robots-Tag: index, follow, noimageindex
+  
+/team/john-a-b-oyedeji.html
+  X-Robots-Tag: index, follow, noimageindex
 
 /css/*.css
   Cache-Control: public, max-age=604800, stale-while-revalidate=6480
