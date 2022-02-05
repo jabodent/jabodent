@@ -16,9 +16,6 @@
   Link: <https://cdn.polyfill.io>; rel=preconnect; crossorigin
   Link: <https://res.cloudinary.com>; rel=preconnect; crossorigin
   
-/team/john-a-b-oyedeji.html
-  X-Robots-Tag: index, follow, noimageindex
-  
 /about
   X-Robots-Tag: index, follow, noimageindex
   
