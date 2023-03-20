@@ -1,15 +1,18 @@
 {
+  "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "lib": ["webworker", "es2020", "dom"],
-    "moduleResolution": "node",
-    "target": "ES2020",
-    "module": "ES6",
-    "sourceMap": true,
-    "outDir": "lib",
-    "declaration": true,
-    "incremental": true,
-    "isolatedModules": true,
-    "esModuleInterop": true
-  },
-  "exclude": ["node_modules", "**/tests/**/*"]
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js",
+    "types": ["unplugin-icons/types/solid"],
+    
+    "allowImportingTsExtensions": true,
+    "ignoreDeprecations": "5.0",
+    "strictNullChecks": true,
+    
+    "baseUrl": ".",
+    "paths": {
+      "@components/*": ["src/components/*"],
+      "@assets/*": ["src/assets/*"]
+    }
+  }
 }

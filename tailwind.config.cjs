@@ -1,0 +1,67 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+	darkMode: "class",
+	content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+	theme: {
+		extend: {
+			screens: {
+				"lt-sm": { max: "640px" },
+				sm: "640px",
+				"lt-md": { max: "768px" },
+				md: "768px",
+				"lt-lg": { max: "1024px" },
+				lg: "1024px",
+				xl: "1280px",
+				"2xl": "1680px",
+			},
+			colors: {
+				transparent: "transparent",
+				current: "currentColor",
+
+				primary: "#319595",
+				secondary: "#FFD626",
+
+				translucentLight: "rgba(255, 255, 255, 0.63)",
+				translucentDark: "rgba(0, 0, 0, 0.63)",
+
+				black: "#000",
+				white: "#fff",
+				overlay: "#051431",
+
+				gray: {
+					400: "#cbd5e0",
+					500: "#a0aec0",
+					600: "#718096",
+					700: "#4a5568",
+				},
+			},
+			minHeight: {
+				"0": "0",
+				"1": "1px",
+				"300": "300px",
+				"400": "400px",
+				"450": "450px",
+				"500": "500px",
+				full: "100%",
+				screen: "100vh",
+			},
+			maxWidth: (theme, { breakpoints }) => ({
+				...theme("width"),
+				none: "none",
+				xs: "20rem",
+				sm: "24rem",
+				md: "28rem",
+				lg: "32rem",
+				xl: "36rem",
+				"2xl": "42rem",
+				"3xl": "48rem",
+				"4xl": "56rem",
+				"5xl": "64rem",
+				"6xl": "72rem",
+				full: "100%",
+				...breakpoints(theme("screens")),
+			}),
+		},
+	},
+	plugins: [],
+}
