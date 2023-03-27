@@ -1,3 +1,19 @@
 ---
 
+import { getCollection } from 'astro:content';
+import Layout from 'src/layouts/Layout.astro';
+
+const services = await getCollection("services");
 ---
+<Layout title="Our Services — Jabodent">
+  <h1>Our Services</h1> 
+  
+  We offer a total of 13 different and distinct services ranging from being Dry Rock Consultants to Inclining Experiments.
+  
+  This is the complete list of all the services we offer:
+
+  {services.map(service => service.data.title)}
+</Layout>
+
+
+
