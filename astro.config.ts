@@ -14,10 +14,12 @@ export default defineConfig({
     assets: true
   },
   image: {
-    service: "./src/services/cloudinary.ts"
+    service: "astro/assets/services/sharp"
   },
   integrations: [
-    tailwind(), 
+    tailwind({
+      config: { applyBaseStyles: false }
+    }), 
     solid(), 
     sitemap(), 
     // @ts-ignore
