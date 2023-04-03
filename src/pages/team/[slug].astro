@@ -5,6 +5,8 @@ import Layout from 'src/layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { Image } from "astro:assets";
 
+import CloudinaryImage from '@components/CloudinaryImage.astro';
+
 interface Props extends CollectionEntry<'team'> {}
 
 // 1. Generate a new path for every collection entry
@@ -12,7 +14,7 @@ export async function getStaticPaths() {
   const blogEntries = await getCollection('team');
   return blogEntries.map(entry => ({
     params: { slug: entry.slug }, 
-    props: { ...entry, draft: entry.data.draft  },
+    props: { ...entry, draft: entry.data.draft },
   }));
 }
 
@@ -20,12 +22,11 @@ export async function getStaticPaths() {
 const { data, render } = Astro.props;
 const { Content } = await render();
 
-
 const formatter = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
 ---
 <Layout title={data.title}>
   <div>
-    <Image {...data.image} />
+    <CloudinaryImage {...data.image} />
     <h1>{data.title}</h1>
     Role: <p>{formatter.format(data.roles)}</p>
     Qualifications: 

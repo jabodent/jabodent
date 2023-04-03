@@ -1,0 +1,16 @@
+@layer reset, page, overrides;
+@import '@acab/reset.css' layer(reset);
+
+@import "@fontsource/manrope/variable.css" layer(page);
+@import "@fontsource/playfair-display/variable.css" layer(page);
+
+@layer reset { @tailwind base; }
+@layer page { @tailwind components; }
+@layer overrides { @tailwind utilities; }
+
+@layer page {
+	code {
+		font-family: Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
+			Bitstream Vera Sans Mono, Courier New, monospace;
+	}
+}

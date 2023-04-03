@@ -5,14 +5,14 @@ export const collections = {
   'services': defineCollection({
     schema: z.object({
       title: z.string(),
-      role: z.array(z.string()),
-      tags: z.array(z.string()),
+      description: z.string(),
+      sortOrder: z.number().optional(),
       image: z.object({
         src: z.string(),
         alt: z.string(),
 
-        width: z.number().default(300),
-        height: z.number().default(300),
+        width: z.number().default(300).optional(),
+        height: z.number().default(300).optional(),
 
         format: z.enum([
           'png',
@@ -22,9 +22,9 @@ export const collections = {
           'webp',
           'gif',
           'svg',
-        ])
+        ]).optional()
       }),
-      description: z.string(),
+      draft: z.boolean().default(false),
     }),
   }),
   'team': defineCollection({
@@ -50,7 +50,7 @@ export const collections = {
           'webp',
           'gif',
           'svg',
-        ])
+        ]).optional()
       }),
       draft: z.boolean().default(false),
       // Advanced: Validate that the string is also a URL

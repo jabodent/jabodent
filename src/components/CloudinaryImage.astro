@@ -1,0 +1,41 @@
+---
+import type { ImageQuality, OutputFormat } from "astro/dist/assets/types";
+import type { HTMLAttributes } from "astro/types";
+import { v2 as Cloudinary } from "cloudinary";
+
+export interface Props extends HTMLAttributes<'img'> {
+  html_height?: string;
+  html_width?: string;
+  quality?: ImageQuality;
+  format?: OutputFormat;
+}
+
+const options = Astro.props;
+const { src, format, quality, html_width, html_height, ...attributes } = options;
+
+Cloudinary.config({
+  cloud_name: "okikio-assets",
+  secure: true
+});
+---
+
+<Fragment 
+  set:html={
+    Cloudinary.picture(options.src as string, {
+      transformation: [
+        { aspect_ratio: "4:3", crop: "fill" },
+        { quality: options.quality ?? "auto" },
+        { crop: "scale", dpr: "auto", width: options.width, height: options.height },
+        { crop: "limit", format: options.format },
+      ],
+      attributes: {
+        ...attributes,
+        loading: options.loading ?? 'lazy',
+        decoding: options.decoding ?? 'async',
+      },
+      html_width,
+      html_height
+    })
+  }
+/>
+
