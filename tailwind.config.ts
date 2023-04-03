@@ -1,5 +1,11 @@
+
+import type { Config } from "tailwindcss";
+function defineConfig(opts: Config) {
+	return opts;
+}
+
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default defineConfig({
 	darkMode: "class",
 	content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
 	theme: {
@@ -45,8 +51,7 @@ module.exports = {
 				full: "100%",
 				screen: "100vh",
 			},
-			maxWidth: (theme, { breakpoints }) => ({
-				...theme("width"),
+			maxWidth: {
 				none: "none",
 				xs: "20rem",
 				sm: "24rem",
@@ -59,9 +64,11 @@ module.exports = {
 				"5xl": "64rem",
 				"6xl": "72rem",
 				full: "100%",
-				...breakpoints(theme("screens")),
-			}),
+			},
 		},
 	},
+	corePlugins: {
+		preflight: false,
+	},
 	plugins: [],
-}
+})
