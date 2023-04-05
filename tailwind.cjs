@@ -1,4 +1,4 @@
-const destFolder = `public`;
+const destFolder = `dist`;
 module.exports = {
     mode: "jit",
     content: [`${destFolder}/**/*.html`],
