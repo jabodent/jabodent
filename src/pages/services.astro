@@ -1,11 +1,11 @@
 ---
 
 import { getCollection } from 'astro:content';
-import Layout from 'src/layouts/Layout.astro';
+import BaseLayout from 'src/layouts/BaseLayout.astro';
 
 const services = await getCollection("services");
 ---
-<Layout title="Our Services — Jabodent">
+<BaseLayout title="Our Services — Jabodent">
   <h1>Our Services</h1> 
   
   <p>
@@ -17,7 +17,7 @@ const services = await getCollection("services");
   <ul>
   {services.map(service => <li>{service.data.title}</li>)}
   </ul>
-</Layout>
+</BaseLayout>
 
 
 
