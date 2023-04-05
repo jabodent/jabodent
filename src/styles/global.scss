@@ -8,7 +8,40 @@
 @layer page { @tailwind components; }
 @layer overrides { @tailwind utilities; }
 
+:root {
+	--sans: "ManropeVariable", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", "sans-serif", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--title: "Playfair DisplayVariable", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", "sans-serif", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
 @layer page {
+	html, body {
+		font-family: var(--sans);
+		@apply text-base;
+	}
+
+	h1 {
+		@apply text-5xl font-extrabold;
+	}
+
+	h2 {
+		@apply text-2xl font-bold;
+	}
+
+	h3 {
+		@apply text-xl font-semibold;
+	}
+
+	h4 {
+		@apply text-lg font-medium;
+	}
+
+	html, body, 
+	article, section, div, 
+	h1, h2, h3, h4, h5, h6, p, span, 
+	dialog, select, a, button, input, textarea {
+		line-height: calc(1em + 1ex);
+	}
+
 	code {
 		font-family: Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
 			Bitstream Vera Sans Mono, Courier New, monospace;

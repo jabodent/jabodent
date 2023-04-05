@@ -1,7 +1,7 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
 import CloudinaryImage from "@components/CloudinaryImage.astro";
-import Layout from "src/layouts/Layout.astro";
+import BaseLayout from "src/layouts/BaseLayout.astro";
 
 interface Props extends CollectionEntry<"services"> {}
 
@@ -19,11 +19,11 @@ const { data, render } = Astro.props;
 const { Content } = await render();
 ---
 
-<Layout title={data.title}>
+<BaseLayout title={data.title}>
   <div>
     <CloudinaryImage {...data.image} />
     <h1>{data.title}</h1>
     <Content />
   </div>
-</Layout>
+</BaseLayout>
 

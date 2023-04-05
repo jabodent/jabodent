@@ -8,6 +8,8 @@ specifiers:
   '@astrojs/tailwind': ^3.1.1
   '@fontsource/manrope': ^4.5.13
   '@fontsource/playfair-display': ^4.5.13
+  '@iconify-json/fluent': ^1.1.18
+  '@iconify-json/mdi': ^1.1.50
   astro: ^2.1.9
   capitalize: ^2.0.4
   cloudinary: ^1.35.0
@@ -37,6 +39,8 @@ dependencies:
   unplugin-icons: 0.16.1
 
 devDependencies:
+  '@iconify-json/fluent': 1.1.18
+  '@iconify-json/mdi': 1.1.50
   capitalize: 2.0.4
   slug: 8.2.2
   typescript: 5.0.3
@@ -678,9 +682,20 @@ packages:
     resolution: {integrity: sha512-41yD3XW8jATcZO8E2U6Xe9MIaogPdjrGkC4ixNzAIdrR3BvLxXpeHU2xw3rwIq8aHhFUYwLnE6Lq+BWSTZZH9w==}
     dev: false
 
+  /@iconify-json/fluent/1.1.18:
+    resolution: {integrity: sha512-tdfnNxTJW39t5FhGzf+LPMJyaW9lTIhVYpHReGbbK7Ivt/GksbbOFpXntUgAgrMqglxSmSOz7u0xBARS1a3waQ==}
+    dependencies:
+      '@iconify/types': 2.0.0
+    dev: true
+
+  /@iconify-json/mdi/1.1.50:
+    resolution: {integrity: sha512-SgbT5w5eHCdOG74ZWPz7HlTGk6VsifIJhNi6lAsxj/5Nlqt6Cz4LlQmSa9eecU9p075Jub2aAx/o7YI+GCahRQ==}
+    dependencies:
+      '@iconify/types': 2.0.0
+    dev: true
+
   /@iconify/types/2.0.0:
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
-    dev: false
 
   /@iconify/utils/2.1.5:
     resolution: {integrity: sha512-6MvDI+I6QMvXn5rK9KQGdpEE4mmLTcuQdLZEiX5N+uZB+vc4Yw9K1OtnOgkl8mp4d9X0UrILREyZgF1NUwUt+Q==}

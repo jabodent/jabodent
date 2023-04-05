@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Layout from 'src/layouts/Layout.astro';
+import BaseLayout from 'src/layouts/BaseLayout.astro';
 
 import { getCollection } from 'astro:content';
 import { Image } from "astro:assets";
@@ -24,7 +24,7 @@ const { Content } = await render();
 
 const formatter = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
 ---
-<Layout title={data.title}>
+<BaseLayout title={data.title}>
   <div>
     <CloudinaryImage {...data.image} />
     <h1>{data.title}</h1>
@@ -35,7 +35,7 @@ const formatter = new Intl.ListFormat('en', { style: 'long', type: 'conjunction'
     </ul>
     <Content />
   </div>
-</Layout>
+</BaseLayout>
 
 <style lang="scss">
 

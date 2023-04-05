@@ -1,18 +1,30 @@
 ---
-layout: ../layouts/Layout.astro
+layout: ../layouts/HomepageLayout.astro
 title: Jabodent — An independent marine specialist organization
 ---
+
+import Intro from "../components/Intro.astro";
+
+
+<Intro />
+
+{/* 
 # Jabodent Offshore Consultants
 
 Offshore Consultants that deliver excellence
 
-{/* Scroll Button Component */}
+<ScrollButton />  
+*/}
 
-## About Us
+<section class="mx-auto max-w-[35ch]">
 
-We are an independent marine specialist organization inspired to serve the Marine Oil and Gas communities with reliable and consistent delivery. Our moto is Integrity, Innovation & Excellence.
+  ## About Us
 
-[Learn why you can trust us to deliver.](/about)
+  We are an independent marine specialist organization inspired to serve the Marine Oil and Gas communities with reliable and consistent delivery. Our moto is Integrity, Innovation & Excellence.
+
+  [Learn why you can trust us to deliver.](/about)
+  
+</section>
 
 ## Mission & Vision
 

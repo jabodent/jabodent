@@ -1,0 +1,98 @@
+---
+import IconLogo from "~icons/local/logo";
+import IconSearch from "~icons/fluent/search-24-regular";
+
+
+import Link from "./Link.astro";
+import Button from "./Button.astro";
+
+---
+<nav>
+  <div class="navbar-layout">
+    <Link class="navbar-logo" href="/">
+      <IconLogo />
+      <span>Jabodent</span>
+    </Link>
+
+    <div class="flex-grow"></div>
+
+    <ul class="navbar-list">
+      {[
+        ["/about", "About"],
+        ["/services", "Services"],
+        ["/contact", "Contact"],
+      ].map(([href, name]) => 
+        <li>
+          <Link class="navbar-item" {href}>{name}</Link>
+        </li>
+      )}
+    </ul>
+
+    <div class="navbar-divider"></div>
+
+    <Button class="navbar-button navbar-search">
+      <IconSearch />
+      <span>Search</span>
+    </Button>
+
+    <Button class="navbar-button navbar-menu">
+      <div class="floating-dot"></div>
+      <span>Menu</span>
+    </Button>
+  </div>
+</nav>
+
+<style lang="scss">
+  nav {
+    @apply fixed top-0 left-0 w-full;
+    @apply z-10;
+  }
+
+  .navbar-layout {
+    @apply container max-w-screen-xl;
+    @apply flex flex-row;
+
+    @apply p-2 gap-2;
+  }
+
+  .navbar-logo {
+    @apply flex flex-row items-center;
+    @apply px-3 py-2 gap-2;
+
+    @apply text-lg;
+    font-weight: 700;
+  }
+
+  .navbar-list {
+    @apply flex flex-row items-center;
+    @apply gap-1;
+  }
+
+  .navbar-item {
+    @apply px-3 py-2;
+    @apply hover:bg-white/5 rounded;
+  }
+
+  .navbar-divider {
+    @apply block h-auto mx-2 my-2;
+    @apply border-l border-l-white/[0.25];
+  }
+
+  .navbar-button {
+    @apply flex flex-row items-center gap-2;
+    @apply px-4 py-2 bg-white/5 rounded-full;
+  }
+
+  .navbar-item, 
+  .navbar-button {
+    @apply hover:cursor-pointer;
+  }
+
+  .navbar-menu {
+    .floating-dot {
+      width: 0.65em;
+      height: 0.65em;
+      @apply bg-current rounded-full;
+    }
+  }
+</style>
