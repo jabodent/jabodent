@@ -14,7 +14,7 @@ const jamstack = "jamstack" in env ? env.jamstack == "true" : false;
 
 // Origin folders (source and destination folders)
 const srcFolder = `build`;
-const destFolder = `public`;
+const destFolder = `dist`;
 
 // Source file folders
 const tsFolder = `${srcFolder}/ts`;
