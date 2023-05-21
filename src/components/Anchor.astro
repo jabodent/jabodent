@@ -1,0 +1,23 @@
+---
+import type { Polymorphic } from 'astro/types'
+import FluentArrowUpRight24Regular from '~icons/fluent/arrow-up-right-24-regular'
+
+export type Props = Polymorphic<{ as: "a" }> & { asExternal?: boolean }
+const url = new URL(Astro.props.href!, Astro.url)
+const isExternal = Astro.props.asExternal && url.host !== Astro.url.host
+const isCurrent = url.href === Astro.url.href
+---
+<a
+	aria-current={isCurrent ? 'page' : null}
+	rel={isExternal ? 'noopener' : null}
+	{...Astro.props}
+>
+	<slot />
+	{isExternal && <FluentArrowUpRight24Regular slot="external-icon" />}
+</a>
+
+<style lang="scss">
+	[slot=external-icon] {
+		@apply inline-block align-middle;
+	}
+</style>

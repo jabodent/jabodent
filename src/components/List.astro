@@ -1,0 +1,19 @@
+---
+import type { Polymorphic } from "astro/types"
+
+export type Props = Polymorphic<{ as: "ul" }>;
+---
+
+<ul {...Astro.props}>
+	<slot />
+</ul>
+
+<style lang="scss">
+	ul {
+		@apply list-disc list-inside;
+
+		li {
+			@apply list-item;
+		}
+	}
+</style>

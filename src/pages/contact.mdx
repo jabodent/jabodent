@@ -1,0 +1,30 @@
+---
+layout: ../layouts/HomepageLayout.astro
+title: Contact Us — Jabodent
+---
+
+import NavbarSpacer from "../components/NavbarSpacer.astro";
+import List from "../components/List.astro";
+import Link from "../components/Link.astro";
+
+export const components = {
+  ul: List,
+  a: Link
+}
+
+<NavbarSpacer />
+
+<div class="mx-auto max-w-[65ch] px-2 py-16 md:py-24 flex flex-col">
+  <section class="pb-16">
+    # Let's Talk.
+
+    We are an independent marine specialist organization inspired to serve the Marine Oil and Gas communities with reliability, integrity and consistent delivery.
+    
+    <br />
+    
+    <div class="flex gap-8">
+      <span>[info@jabodent.com](mailto:info@jabodent.com)</span>
+      <span>[+234-803-332-4072](tel:+234-803-332-4072)</span>
+    </div>
+  </section>
+</div>

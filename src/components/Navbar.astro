@@ -3,7 +3,7 @@ import IconLogo from "~icons/local/logo";
 import IconSearch from "~icons/fluent/search-24-regular";
 
 
-import Link from "./Link.astro";
+import Link from "./Anchor.astro";
 import Button from "./Button.astro";
 
 ---
@@ -45,6 +45,7 @@ import Button from "./Button.astro";
 <style lang="scss">
   nav {
     @apply fixed top-0 left-0 w-full;
+    @apply h-16;
     @apply z-10;
   }
 
@@ -70,17 +71,25 @@ import Button from "./Button.astro";
 
   .navbar-item {
     @apply px-3 py-2;
-    @apply hover:bg-white/5 rounded;
+  }
+
+  .navbar-item,
+  .navbar-logo {
+    @apply hover:bg-black/5 dark:hover:bg-white/5 rounded;
+    transition: all var(--spring-duration) spring;
   }
 
   .navbar-divider {
     @apply block h-auto mx-2 my-2;
-    @apply border-l border-l-white/[0.25];
+    @apply border-l border-l-black/[0.25] dark:border-l-white/[0.25];
   }
 
   .navbar-button {
     @apply flex flex-row items-center gap-2;
-    @apply px-4 py-2 bg-white/5 rounded-full;
+    @apply px-4 py-2 bg-black/5 dark:bg-white/5 rounded-full;
+
+    @apply hover:bg-black/[0.15] dark:hover:bg-white/[0.15];
+    transition: all var(--spring-duration) spring;
   }
 
   .navbar-item, 

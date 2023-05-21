@@ -19,8 +19,16 @@
 		@apply text-base;
 	}
 
+	html, body, 
+	article, section, div, 
+	h1, h2, h3, h4, h5, h6, p, span, 
+	dialog, select, a, button, input, textarea {
+		line-height: calc(1em + 1.5ex);
+	}
+
 	h1 {
 		@apply text-5xl font-extrabold;
+		line-height: calc(1em + 1ex);
 	}
 
 	h2 {
@@ -33,13 +41,6 @@
 
 	h4 {
 		@apply text-lg font-medium;
-	}
-
-	html, body, 
-	article, section, div, 
-	h1, h2, h3, h4, h5, h6, p, span, 
-	dialog, select, a, button, input, textarea {
-		line-height: calc(1em + 1ex);
 	}
 
 	code {

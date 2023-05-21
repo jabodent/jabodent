@@ -4,53 +4,76 @@ title: Jabodent — An independent marine specialist organization
 ---
 
 import Intro from "../components/Intro.astro";
+import List from "../components/List.astro";
+import Link from "../components/Link.astro";
 
+export const components = {
+  ul: List,
+  a: Link
+}
 
 <Intro />
 
-<section class="mx-auto max-w-[35ch]">
+<div class="mx-auto max-w-[65ch] px-2 py-16 md:py-24 flex flex-col">
+  <section class="pb-16">
+    ## About Us
 
-## About Us
+    We are an independent marine specialist organization inspired to serve the Marine Oil and Gas communities with reliable and consistent delivery. Our moto is Integrity, Innovation & Excellence.
 
-We are an independent marine specialist organization inspired to serve the Marine Oil and Gas communities with reliable and consistent delivery. Our moto is Integrity, Innovation & Excellence.
+    <br />
 
-[Learn why you can trust us to deliver.](/about)
-  
-</section>
+    [Learn why you can trust us to deliver.](/about)
+  </section>
 
-## Mission & Vision
+  <section class="pb-16">
+    ## Mission & Vision
 
-Our Vision is to be a leading African Marine, Oil and Gas player with global brand visibility by the year 2023. Our Mission is to deliver customer centric, innovative, well priced services.
+    Our Vision is to be a leading African Marine, Oil and Gas player with global brand visibility by the year 2023. Our Mission is to deliver customer centric, innovative, well priced services.
+  </section>
 
-## Skills & Services
+  <section class="pb-16">
+    ## Skills & Services
 
-* SMS Manual Preparation And Review
-* Marine Facility / Equipment Condition And Value
-* Pre-Purchase Survey
-* On And Off Hire Bunker / Condition Surveys
-* Draft Surveys
-* Damage / Repair Survey
-* Dynamic Positioning Survey (Fmea)
-* Cargo Lifting And Gear Survey
-... and more.
+    * SMS Manual Preparation And Review
+    * Marine Facility / Equipment Condition And Value
+    * Pre-Purchase Survey
+    * On And Off Hire Bunker / Condition Surveys
+    * Draft Surveys
+    * Damage / Repair Survey
+    * Dynamic Positioning Survey (Fmea)
+    * Cargo Lifting And Gear Survey
+    ... and more.
 
-[Take a look at the full list of services we offer.](/services)
+    <br />
 
-{/* List of accomplishments as little cards */}
+    [Take a look at the full list of services we offer.](/services)
 
-## Why Choose Us?
+    {/* List of accomplishments as little cards */}
+  </section>
 
-Certified Experience
-Experience of Certified industry professionals.
+  <section >
+    ## Why Choose Us?
 
-Great Teamwork
-Teamwork that makes dreams work.
+    ### Certified Experience
+    Experience of Certified industry professionals.
 
-Modern Technology
-High quality equipment. Tools used by the best of the best.
+    <br />
 
-[Find out how we deliver quality in all our services.](/services)
+    ### Great Teamwork
+    Teamwork that makes dreams work.
 
+    <br />
 
-Would you like to work with us?
-[Contact Us](/contact)
+    ### Modern Technology
+    High quality equipment. Tools used by the best of the best.
+
+    <br />
+
+    [Find out how we deliver quality in all our services.](/services)
+  </section>
+</div>
+
+<div class="w-full text-center py-24 bg-primary text-black">
+  ## Would you like to work with us?
+  [Contact Us](/contact)
+</div>

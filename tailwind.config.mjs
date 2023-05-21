@@ -1,6 +1,4 @@
-
-import type { Config } from "tailwindcss";
-function defineConfig(opts: Config) {
+function defineConfig(/** @type {import('tailwindcss').Config} */ opts) {
 	return opts;
 }
 
@@ -74,8 +72,8 @@ export default defineConfig({
 			},
 		},
 	},
-	corePlugins: {
-		preflight: false,
-	},
+	// corePlugins: {
+	// 	preflight: false,
+	// },
 	plugins: [],
 })

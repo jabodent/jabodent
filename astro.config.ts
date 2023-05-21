@@ -15,16 +15,18 @@ export default defineConfig({
     assets: true
   },
   image: {
-    service: "astro/assets/services/sharp"
+    service: { 
+      entrypoint: "astro/assets/services/sharp"
+    }
   },
   integrations: [
+    // @ts-ignore
+    mdx({ gfm: true, }),
+    solid(), 
+    sitemap(), 
     tailwind({
       config: { applyBaseStyles: false }
     }), 
-    solid(), 
-    sitemap(), 
-    // @ts-ignore
-    mdx()
   ],
   vite: {
     plugins: [

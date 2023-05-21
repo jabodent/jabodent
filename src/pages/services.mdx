@@ -1,0 +1,41 @@
+---
+layout: ../layouts/HomepageLayout.astro
+title: Our Services — Jabodent
+---
+
+import NavbarSpacer from "../components/NavbarSpacer.astro";
+import List from "../components/List.astro";
+import Link from "../components/Link.astro";
+import { services } from './_services.ts';
+
+export const components = {
+  ul: List,
+  a: Link
+}
+
+<NavbarSpacer />
+
+<div class="mx-auto max-w-[65ch] px-2 py-16 md:py-24 flex flex-col">
+  <section class="pb-16">
+    # Our Services
+
+    We offer a total of 13 different and distinct services ranging from being Dry Rock Consultants to Inclining Experiments.
+    
+    <br />
+    
+    This is the complete list of all the services we offer:
+
+    <List>
+      {services.map(service => { 
+        console.log(service)
+        return (
+          <li>
+            <Link href={`services/${service.slug}`}>
+              {service.data.title}
+            </Link>
+          </li>
+        ); 
+      })} 
+    </List>
+  </section>
+</div>

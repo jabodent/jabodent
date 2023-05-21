@@ -1,14 +1,14 @@
 ---
-import type { HTMLAttributes } from 'astro/types'
-
-export type Props = HTMLAttributes<'a'>
-
-const url = new URL(Astro.props.href!, Astro.url)
-const isExternal = url.host !== Astro.url.host
-const isCurrent = url.href === Astro.url.href
+import Anchor from "./Anchor.astro";
+export type { Props } from "./Anchor.astro";
 ---
-<a
-	aria-current={isCurrent ? 'page' : null}
-	rel={isExternal ? 'noopener' : null}
-	{...Astro.props}
-><slot /></a>
+
+<Anchor data-anchor-type="link" {...(Astro.props)}>
+  <slot />  
+</Anchor>
+
+<style lang="scss">
+	[data-anchor-type=link] {
+    @apply underline;
+	}
+</style>
