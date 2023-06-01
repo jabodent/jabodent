@@ -49,7 +49,7 @@ import Button from "./Button.astro";
   }
 
   .navbar-layout {
-    @apply container max-w-screen-xl mx-auto;
+    @apply container max-w-[85ch] mx-auto;
     @apply flex flex-row;
 
     @apply p-2 gap-2;
@@ -87,17 +87,15 @@ import Button from "./Button.astro";
   .navbar-button {
     @apply relative z-[2];
     @apply hover:cursor-pointer;
-    @apply hover:font-[900];
     
     --transition: 0.25s ease-out;
 
     transition: 
       color var(--transition), 
-      background-color var(--transition),
-      font-weight spring var(--spring-duration);
+      background-color var(--transition);
 
     &:before {
-      @apply content-[""] backdrop-blur-lg z-[-1];
+      @apply content-[""] backdrop-blur-md z-[-1];
       @apply block absolute top-0 left-0 w-full h-full;
       @apply rounded-[inherit];
       @apply opacity-0;
@@ -115,13 +113,8 @@ import Button from "./Button.astro";
   .navbar-button {
     @apply flex flex-row items-center gap-2;
     @apply px-4 py-2 rounded-full;
-    // bg-black/5 dark:bg-white/5 
 
     @apply hover:bg-black/[0.1] dark:hover:bg-white/[0.1];
-
-    &:before {
-      @apply opacity-100;
-    }
   }
 
   .navbar-search svg {
