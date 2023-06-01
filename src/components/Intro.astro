@@ -1,19 +1,24 @@
 ---
 import Button from './Button.astro';
+import CloudinaryImage from './CloudinaryImage.astro';
 
 export interface Props {
 	title: string;
 }
 ---
 <section class="intro">
+  <div class="intro-bg">
+    <CloudinaryImage src="stoney-wave" class="intro-bg-img" />
+  </div>
+
   <header>
-    <h1 slot="title">Jabodent Offshore Consultants</h1>
+    <h1 slot="title">Jabodent<span class="lt-sm:hidden leading-tight"> Offshore Consultants</span></h1>
     <p slot="description">
       Offshore Consultants that deliver excellence
     </p>
   </header>
 
-  <div class="absolute bottom-0 left-0 w-full flex flex-row justify-center">
+  <div class="absolute bottom-6 left-0 w-full flex flex-row justify-center">
     <Button class="scroll-button">
       <div class="scroll-indicator">
         <div class="scroll-wheel-container">
@@ -35,20 +40,35 @@ export interface Props {
     height: 65dvh;
     display: flex;
 
+    &-bg {
+      @apply absolute top-0 left-0 w-full h-[inherit] overflow-hidden;
+      mask-image: linear-gradient(rgb(0 0 0 / 20%) 2%, black 50%, rgb(0 0 0 / 55%), transparent);
+      @apply opacity-70;
+
+      &-img {
+        @apply fixed top-0 left-0 object-cover;
+        max-inline-size: unset;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+    }
+
     header {
       justify-content: center;
       flex-direction: column;
       text-align: center;
       display: flex;
 
-      @apply gap-4 flex-grow;
+      @apply gap-4 flex-grow z-[1];
     }
 
     h1 {
       font-family: var(--title);
+      text-wrap: balance;
     }
 
     p {
+      text-wrap: balance;
       @apply text-xl;
     }
 
@@ -84,19 +104,18 @@ export interface Props {
         }
 
         .scroll-wheel {
-          @apply bg-current border border-l-current;
+          @apply bg-current border border-l-current border-r-current;
           @apply rounded-full;
 
           width: 2px;
           height: 100%;
 
           transform-origin: center top;
-          transform: translateY(0);
+          translate: 0 0;
 
           animation: indicate-scroll 1.5s ease-out infinite;
 
           @keyframes indicate-scroll {
-
             0% {
               transform: translateY(-100%) scale(0.75);
             }

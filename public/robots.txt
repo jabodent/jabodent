@@ -1,2 +1,2 @@
-Sitemap: https://jabodent.com/sitemap.xml
+Sitemap: https://jabodent.com/sitemap-index.xml
 User-agent: *

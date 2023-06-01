@@ -2,7 +2,6 @@
 import IconLogo from "~icons/local/logo";
 import IconSearch from "~icons/fluent/search-24-regular";
 
-
 import Link from "./Anchor.astro";
 import Button from "./Button.astro";
 
@@ -70,17 +69,12 @@ import Button from "./Button.astro";
   }
 
   .navbar-item {
-    @apply px-3 py-2;
+    @apply block px-3 py-2 text-center;
   }
 
   .navbar-item,
   .navbar-logo {
-    @apply hover:bg-black/5 dark:hover:bg-white/5 rounded;
-    
-    --transition: var(--spring-duration) spring;
-    transition: 
-      color var(--transition), 
-      background-color var(--transition);
+    @apply hover:bg-black/[0.05] dark:hover:bg-white/[0.05] rounded-md;
   }
 
   .navbar-divider {
@@ -88,19 +82,51 @@ import Button from "./Button.astro";
     @apply border-l border-l-black/[0.25] dark:border-l-white/[0.25];
   }
 
+  .navbar-item,
+  .navbar-logo, 
   .navbar-button {
-    @apply flex flex-row items-center gap-2;
-    @apply px-4 py-2 bg-black/5 dark:bg-white/5 rounded-full;
+    @apply relative z-[2];
+    @apply hover:cursor-pointer;
+    @apply hover:font-[900];
+    
+    --transition: 0.25s ease-out;
 
-    @apply hover:bg-black/[0.15] dark:hover:bg-white/[0.15];
     transition: 
       color var(--transition), 
-      background-color var(--transition);
+      background-color var(--transition),
+      font-weight spring var(--spring-duration);
+
+    &:before {
+      @apply content-[""] backdrop-blur-lg z-[-1];
+      @apply block absolute top-0 left-0 w-full h-full;
+      @apply rounded-[inherit];
+      @apply opacity-0;
+
+      transition: 
+        opacity var(--transition);
+    }
+
+    &:hover:before {
+      @apply opacity-100;
+
+    }
   }
 
-  .navbar-item, 
   .navbar-button {
-    @apply hover:cursor-pointer;
+    @apply flex flex-row items-center gap-2;
+    @apply px-4 py-2 rounded-full;
+    // bg-black/5 dark:bg-white/5 
+
+    @apply hover:bg-black/[0.1] dark:hover:bg-white/[0.1];
+
+    &:before {
+      @apply opacity-100;
+    }
+  }
+
+  .navbar-search svg {
+    min-width: 1.2em;
+    min-height: 1.2em;
   }
 
   .navbar-menu {

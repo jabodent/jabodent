@@ -1,16 +1,16 @@
 @layer reset, page, overrides;
 @import '@acab/reset.css' layer(reset);
 
-@import "@fontsource/manrope/variable.css" layer(page);
-@import "@fontsource/playfair-display/variable.css" layer(page);
+@import "@fontsource-variable/manrope" layer(page);
+@import "@fontsource-variable/playfair-display" layer(page);
 
 @layer reset { @tailwind base; }
 @layer page { @tailwind components; }
 @layer overrides { @tailwind utilities; }
 
 :root {
-	--sans: "ManropeVariable", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", "sans-serif", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-	--title: "Playfair DisplayVariable", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", "sans-serif", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--sans: "Manrope Variable", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", "sans-serif", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--title: "Playfair Display Variable", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", "sans-serif", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
 @layer page {
