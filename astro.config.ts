@@ -8,6 +8,11 @@ import sitemap from "@astrojs/sitemap";
 import solid from "@astrojs/solid-js";
 import mdx from "@astrojs/mdx";
 
+import webmanifest from "astro-webmanifest";
+import orama from "@orama/plugin-astro";
+import compress from "astro-compress";
+import satori from "astro-satori";
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://jabodent.com",
@@ -23,10 +28,50 @@ export default defineConfig({
     // @ts-ignore
     mdx({ gfm: true, }),
     solid(), 
-    sitemap(), 
+    sitemap(),
+    satori({}),
+    compress(),
     tailwind({
       config: { applyBaseStyles: false }
-    }), 
+    }),
+
+    webmanifest({
+      /**
+       * required
+       **/
+      name: 'Jabodent',
+
+      /**
+       * optional
+       **/
+      icon: 'src/icons/logo.svg', // source for favicon & icons
+
+      short_name: 'Jabodent',
+      description: 'An independent marine specialist organization inspired to serve the Marine Oil and Gas industry with integrity, reliability and consistent delivery.',
+      start_url: '/',
+      theme_color: '#fff',
+      background_color: '#fff',
+      display: 'standalone',
+      orientation: 'landscape',
+      config: {
+        outfile: "manifest.json",
+      }
+    }),
+    
+    orama({
+      // We can generate more than one DB, with different configurations
+      mydb: {
+        // Required. Only pages matching this path regex will be indexed
+        pathMatcher: /blog\/[0-9]{4}\/[0-9]{2}\/[0-9]{2}\/.+$/,
+
+        // Optional. 'english' by default
+        language: 'english',
+
+        // Optional. ['body'] by default. Use it to constraint what is used to
+        // index a page.
+        contentSelectors: ['h1', 'main']
+      }
+    })
   ],
   vite: {
     plugins: [
