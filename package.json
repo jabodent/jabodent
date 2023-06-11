@@ -22,7 +22,6 @@
     "@fontsource-variable/playfair-display": "^5.0.4",
     "@orama/plugin-astro": "^1.0.6",
     "astro": "^2.6.3",
-    "astro-analytics": "^2.6.0",
     "astro-breadcrumbs": "^1.6.0",
     "astro-color-scheme": "^1.1.2",
     "astro-compress": "^1.1.47",

@@ -1,13 +1,15 @@
 ---
 import type { CollectionEntry, } from "astro:content";
 import { getCollection } from "astro:content";
+
 import CloudinaryImage from "@components/CloudinaryImage.astro";
-import HomepageLayout from "src/layouts/HomepageLayout.astro";
+import HomepageLayout from "@layouts/HomepageLayout.astro";
+import NavbarSpacer from "@components/NavbarSpacer.astro";
+
+import { Breadcrumbs } from "astro-breadcrumbs";
 
 import List from "@components/List.astro";
 import Link from "@components/Link.astro";
-
-import NavbarSpacer from "@components/NavbarSpacer.astro";
 
 export type Props = CollectionEntry<"services">
 
@@ -33,6 +35,7 @@ const { Content } = await render();
   </div>
 
   <div>
+    <Breadcrumbs indexText="Home" />
     <h1>{data.title}</h1>
     <Content />
   </div>

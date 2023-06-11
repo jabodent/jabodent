@@ -1,11 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import BaseLayout from 'src/layouts/BaseLayout.astro';
+
+import CloudinaryImage from '@components/CloudinaryImage.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
 
 import { getCollection } from 'astro:content';
 import { Image } from "astro:assets";
 
-import CloudinaryImage from '@components/CloudinaryImage.astro';
+import { Breadcrumbs } from "astro-breadcrumbs";
 
 interface Props extends CollectionEntry<'team'> {}
 
@@ -27,6 +29,7 @@ const formatter = new Intl.ListFormat('en', { style: 'long', type: 'conjunction'
 <BaseLayout title={data.title}>
   <div>
     <CloudinaryImage {...data.image} />
+    <Breadcrumbs indexText="Home" />
     <h1>{data.title}</h1>
     Role: <p>{formatter.format(data.roles)}</p>
     Qualifications: 

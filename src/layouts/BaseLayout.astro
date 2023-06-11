@@ -1,9 +1,9 @@
 ---
 import "../styles/global.scss";
 
-import { Umami } from 'astro-analytics';
-import { Schema } from "astro-seo-schema";
+import Umami from '@components/Umami.astro';
 import { AstroSeo as Seo } from '@astrolib/seo';
+import { Schema } from "astro-seo-schema";
 
 export interface Props {
 	title: string;
@@ -70,7 +70,11 @@ const { title } = Astro.props;
 			}}
 		/>
 
-		<Umami id="4fb7fa4c-5b46-438d-94b3-3a8fb9bc2e8b" src="https://your-umami-app.com/umami.js" />
+		<Umami 
+			dataId="4fb7fa4c-5b46-438d-94b3-3a8fb9bc2e8b" 
+			site="https://your-umami-app.com" 
+			host="/umami.js" 
+		/>
 	</head>
 	<body>
 		<slot />

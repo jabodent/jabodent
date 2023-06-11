@@ -29,7 +29,7 @@ export default defineConfig({
     mdx({ gfm: true, }),
     solid(), 
     sitemap(),
-    satori({}),
+    satori(),
     compress(),
     tailwind({
       config: { applyBaseStyles: false }
