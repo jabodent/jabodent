@@ -25,7 +25,6 @@ export default defineConfig({
     }
   },
   integrations: [
-    // @ts-ignore
     mdx({ gfm: true, }),
     solid(), 
     sitemap(),
@@ -36,16 +35,8 @@ export default defineConfig({
     }),
 
     webmanifest({
-      /**
-       * required
-       **/
       name: 'Jabodent',
-
-      /**
-       * optional
-       **/
       icon: 'src/icons/logo.svg', // source for favicon & icons
-
       short_name: 'Jabodent',
       description: 'An independent marine specialist organization inspired to serve the Marine Oil and Gas industry with integrity, reliability and consistent delivery.',
       start_url: '/',
@@ -62,7 +53,7 @@ export default defineConfig({
       // We can generate more than one DB, with different configurations
       mydb: {
         // Required. Only pages matching this path regex will be indexed
-        pathMatcher: /blog\/[0-9]{4}\/[0-9]{2}\/[0-9]{2}\/.+$/,
+        pathMatcher: /.*/,
 
         // Optional. 'english' by default
         language: 'english',
