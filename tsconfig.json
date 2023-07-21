@@ -11,10 +11,12 @@
     
     "baseUrl": ".",
     "paths": {
-      "@layouts/*": ["src/layouts/*"],
-      "@components/*": ["src/components/*"],
-      "@assets/*": ["src/assets/*"],
-      "@/*": ["src/*"]
+      "~components/*": ["src/components/*"],
+      "~layouts/*": ["src/layouts/*"],
+      "~content/*": ["src/content/*"],
+      "~styles/*": ["src/styles/*"],
+      "~assets/*": ["src/assets/*"],
+      "~/*": ["src/*"]
     }
   }
 }

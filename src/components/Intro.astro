@@ -41,8 +41,14 @@ export interface Props {
     display: flex;
 
     &-bg {
+      --mask-top-offset: 50%;
+
+      @media (prefers-color-scheme: dark) {
+        --mask-top-offset: 20%;
+      }
+
       @apply absolute top-0 left-0 w-full h-[inherit] overflow-hidden;
-      mask-image: linear-gradient(rgb(0 0 0 / 20%) 2%, black 50%, rgb(0 0 0 / 55%), transparent);
+      mask-image: linear-gradient(rgb(0 0 0 / 20%) 2%, black var(--mask-top-offset), rgb(0 0 0 / 55%), transparent);
       @apply opacity-70;
 
       &-img {

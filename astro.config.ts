@@ -16,9 +16,6 @@ import satori from "astro-satori";
 // https://astro.build/config
 export default defineConfig({
   site: "https://jabodent.com",
-  experimental: {
-    assets: true
-  },
   image: {
     service: { 
       entrypoint: "astro/assets/services/sharp"
@@ -30,8 +27,8 @@ export default defineConfig({
     sitemap(),
     satori(),
     compress(),
-    tailwind({
-      config: { applyBaseStyles: false }
+    tailwind({ 
+      applyBaseStyles: false 
     }),
 
     webmanifest({
