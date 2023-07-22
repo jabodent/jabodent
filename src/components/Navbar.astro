@@ -7,6 +7,7 @@ import Button from "./Button.astro";
 
 ---
 <nav>
+  <div class="navbar-bg"></div>
   <div class="navbar-layout">
     <Link class="navbar-logo" href="/">
       <IconLogo />
@@ -48,9 +49,17 @@ import Button from "./Button.astro";
     @apply z-10;
   }
 
+  .navbar-bg {
+    --mask-top-offset: 50%;
+
+    @apply absolute top-0 left-0 w-full h-24 overflow-hidden;
+    mask-image: linear-gradient(black var(--mask-top-offset), rgb(0 0 0 / 55%), transparent);
+    @apply backdrop-blur-xl backdrop-saturate-50;
+  }
+
   .navbar-layout {
     @apply container max-w-[85ch] mx-auto;
-    @apply flex flex-row;
+    @apply flex flex-row items-center;
 
     @apply p-2 gap-2;
   }
@@ -78,7 +87,7 @@ import Button from "./Button.astro";
   }
 
   .navbar-divider {
-    @apply block h-auto mx-2 my-2;
+    @apply block h-auto mx-2 py-2 z-[1];
     @apply border-l border-l-black/[0.25] dark:border-l-white/[0.25];
   }
 
@@ -95,7 +104,7 @@ import Button from "./Button.astro";
       background-color var(--transition);
 
     &:before {
-      @apply content-[""] backdrop-blur-md z-[-1];
+      @apply content-[""] z-[-1];
       @apply block absolute top-0 left-0 w-full h-full;
       @apply rounded-[inherit];
       @apply opacity-0;
@@ -112,9 +121,9 @@ import Button from "./Button.astro";
 
   .navbar-button {
     @apply flex flex-row items-center gap-2;
-    @apply px-4 py-2 rounded-full;
+    @apply px-3.5 py-1.5 rounded-full;
 
-    @apply hover:bg-black/[0.1] dark:hover:bg-white/[0.1];
+    @apply hover:bg-black/[0.05] dark:hover:bg-white/[0.05];
   }
 
   .navbar-search svg {

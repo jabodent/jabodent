@@ -1,5 +1,6 @@
 ---
 import Navbar from "~/components/Navbar.astro";
+import Footer from "~/components/Footer.astro";
 import BaseLayout from "./BaseLayout.astro";
 
 export interface Props {
@@ -10,4 +11,5 @@ export interface Props {
 <BaseLayout {...Astro.props}>
   <Navbar />
   <slot />
+  <Footer />
 </BaseLayout>
