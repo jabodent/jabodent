@@ -1,22 +1,23 @@
 ---
 import IconLogo from "~icons/local/logo";
+import Anchor from "./Anchor.astro";
 import Link from "./Link.astro";
 ---
 
 <footer>
   <section class="footer-layout">
     <div>
-      <h3 class="footer-logo">
+      <Anchor class="footer-logo">
         <IconLogo />
         <span>Jabodent</span>
-      </h3>
+      </Anchor>
 
-      <p>
+      <p class="px-2">
         Drive, Integrity, Professionalism, Teamwork & Innovation
       </p>
     </div>
 
-    <div>
+    <div class="px-2 py-1">
       <h3>Quick Links</h3>
 
       <ul class="footer-list">
@@ -26,13 +27,13 @@ import Link from "./Link.astro";
           ["/contact", "Contact"],
         ].map(([href, name]) => 
           <li>
-            <Link class="navbar-item" {href}>{name}</Link>
+            <Link class="footer-item" {href}>{name}</Link>
           </li>
         )}
       </ul>
     </div>
 
-    <div>
+    <div class="px-2 py-1">
       <p>
         Plot E10A, Close 51, VGC Lekki
         Peninsular, Lagos, Nigeria.
@@ -63,14 +64,14 @@ import Link from "./Link.astro";
 <style lang="scss">
   footer {
     @apply relative top-0 left-0 w-full;
+    @apply text-base;
     @apply py-5;
     @apply z-10;
   }
 
   .footer-layout {
-    @apply grid grid-cols-3;
-
-    @apply px-2 pb-12 gap-2;
+    @apply flex flex-col md:grid md:grid-cols-3;
+    @apply px-2 pb-12 gap-x-2 gap-y-6;
   }
 
   .copyright,
@@ -83,10 +84,10 @@ import Link from "./Link.astro";
   }
 
   .footer-logo {
-    @apply flex flex-row items-center;
-    @apply py-2 gap-2;
+    @apply inline-flex flex-row items-center;
+    @apply px-2 gap-2;
 
-    @apply text-lg;
+    @apply text-2xl;
     font-weight: 700;
   }
 
@@ -104,7 +105,7 @@ import Link from "./Link.astro";
   .contact-item,
   .footer-item,
   .footer-logo {
-    @apply hover:bg-black/[0.05] dark:hover:bg-white/[0.05] rounded-md;
+    @apply hover:bg-black/[0.125] dark:hover:bg-white/[0.125] rounded-md;
   }
 
   .footer-divider {
@@ -113,8 +114,7 @@ import Link from "./Link.astro";
   }
 
   .footer-item,
-  .footer-logo, 
-  .footer-button {
+  .footer-logo {
     @apply relative z-[2];
     @apply hover:cursor-pointer;
     
@@ -137,26 +137,6 @@ import Link from "./Link.astro";
     &:hover:before {
       @apply opacity-100;
 
-    }
-  }
-
-  .footer-button {
-    @apply flex flex-row items-center gap-2;
-    @apply px-3.5 py-1.5 rounded-full;
-
-    @apply hover:bg-black/[0.05] dark:hover:bg-white/[0.05];
-  }
-
-  .footer-search svg {
-    min-width: 1.2em;
-    min-height: 1.2em;
-  }
-
-  .footer-menu {
-    .floating-dot {
-      width: 0.65em;
-      height: 0.65em;
-      @apply bg-current rounded-full;
     }
   }
 </style>

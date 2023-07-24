@@ -1,9 +1,13 @@
 ---
 import Anchor from "./Anchor.astro";
 export type { Props } from "./Anchor.astro";
+const { 
+  "data-anchor-type": achorType = "link",
+  ...props
+} = Astro.props;
 ---
 
-<Anchor data-anchor-type="link" {...Astro.props}>
+<Anchor data-anchor-type={achorType} {...props}>
   <slot />  
 </Anchor>
 
