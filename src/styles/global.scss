@@ -27,9 +27,9 @@
 		line-height: calc(1em + 1.5ex);
 	}
 
-	h1, h2, h3, h4, h5, h6, blockquote {
-		text-wrap: balance;
-	}
+	// h1, h2, h3, h4, h5, h6, blockquote {
+	// 	text-wrap: balance;
+	// }
 
 	h1 {
 		@apply text-5xl font-extrabold;
@@ -38,10 +38,12 @@
 
 	h2 {
 		@apply text-2xl font-bold;
+		@apply pb-2;
 	}
 
 	h3 {
 		@apply text-xl font-semibold;
+		@apply pb-2;
 	}
 
 	h4 {
