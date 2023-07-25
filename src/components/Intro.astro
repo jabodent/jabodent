@@ -41,14 +41,16 @@ export interface Props {
     display: flex;
 
     &-bg {
-      --mask-top-offset: 50%;
+      --mask-start: 50%;
+      mask-image: linear-gradient(rgb(0 0 0 / 20%) 2%, black var(--mask-start), rgb(0 0 0 / 55%), transparent);
 
       @media (prefers-color-scheme: dark) {
-        --mask-top-offset: 20%;
+        // rgb(0 0 0 / 20%) 2%,
+        --mask-start: 20%;
+        mask-image: linear-gradient( black var(--mask-start), rgb(0 0 0 / 55%), transparent);
       }
 
       @apply absolute top-0 left-0 w-full h-[inherit] overflow-hidden;
-      mask-image: linear-gradient(rgb(0 0 0 / 20%) 2%, black var(--mask-top-offset), rgb(0 0 0 / 55%), transparent);
       @apply opacity-70;
 
       &-img {
@@ -56,6 +58,25 @@ export interface Props {
         max-inline-size: unset;
         inline-size: 100%;
         block-size: 100%;
+
+        @supports (animation-timeline: scroll(root block)) {
+          @apply absolute;
+          translate: 0px 0px;
+
+          animation: 2.5s linear forwards slide-up;
+          animation-timeline: scroll(root block);
+
+          @keyframes slide-up {
+            from {
+              translate: 0px 0px;
+            }
+
+            to {
+              translate: 0px 200vh;
+            }
+          }
+
+        }
       }
     }
 

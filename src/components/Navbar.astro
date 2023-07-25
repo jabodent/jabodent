@@ -41,6 +41,16 @@ import Button from "./Button.astro";
   </div>
 </nav>
 
+<script>
+  const menu: HTMLDivElement = document.querySelector(".navbar-menu")!;
+  const nav: HTMLElement = document.querySelector("nav")!;
+  if (menu) {
+    menu.onclick = () => {
+      nav?.classList.toggle("open");
+    }
+  }
+</script>
+
 <style lang="scss">
   nav {
     @apply fixed top-0 left-0 w-full;
@@ -49,20 +59,36 @@ import Button from "./Button.astro";
   }
 
   .navbar-bg {
-    --mask-start: 40%;
-    --mask-end: 80%;
-    --transition: 0.25s ease-out;
-    transition: mask-image var(--transition);
+    --mask-start: 60%;
 
-    @apply absolute top-0 left-0 w-full h-36 overflow-hidden;
-    @apply backdrop-blur-xl backdrop-saturate-50;
+    --transition: 0.2s ease-out;
+    transition: 
+      mask-size var(--transition);
 
-    mask-image: linear-gradient(black var(--mask-start), rgb(0 0 0 / 55%), transparent var(--mask-end));
+    @apply absolute top-0 left-0 w-full h-48 overflow-hidden;
+    @apply backdrop-blur-xl backdrop-saturate-200;
+    @apply bg-white/[0.18] dark:bg-black/[0.18];
+    @apply translate-y-0;
+
+    mask-image: linear-gradient(black var(--mask-start), transparent);
+    mask-repeat: no-repeat;
+    mask-size: 100% 55%;
   }
 
-  nav.show .navbar-bg {
-    --mask-top-offset: 80%;
+  @screen lt-md {
+    .navbar-list {
+      @apply -translate-y-full opacity-0 pointer-events-none invisible;
+    }
+
+    nav.open .navbar-bg {
+      mask-size: 100% 100%;
+    }
+
+    nav.open .navbar-list {
+      @apply translate-y-0 opacity-100 pointer-events-auto visible;
+    }
   }
+
 
   .navbar-layout {
     @apply container max-w-[85ch] mx-auto;
@@ -85,10 +111,10 @@ import Button from "./Button.astro";
     @apply gap-1;
 
     @apply duration-500;
-    @apply flex flex-row overflow-auto;
+    @apply flex flex-row items-center overflow-auto;
     @apply gap-1 md:gap-2 items-center md:justify-center;
     @apply lt-md:absolute lt-md:top-16 lt-md:left-0 lt-md:w-full;
-    @apply lt-md:h-12;
+    @apply lt-md:h-12 px-3.5;
   }
 
   .navbar-item {
@@ -140,12 +166,17 @@ import Button from "./Button.astro";
     @apply hover:bg-black/[0.125] dark:hover:bg-white/[0.125];
   }
 
-  .navbar-search svg {
-    min-width: 1.2em;
-    min-height: 1.2em;
-  }
+  .navbar-search {
+    @apply md:bg-black/[0.05] md:dark:bg-white/[0.05];
+
+    svg {
+      min-width: 1.2em;
+      min-height: 1.2em;
+    }
+}
 
   .navbar-menu {
+    @apply md:hidden;
     @apply bg-black/[0.05] dark:bg-white/[0.05];
 
     .floating-dot {

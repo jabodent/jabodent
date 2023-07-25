@@ -12,7 +12,7 @@ import Link from "./Link.astro";
         <span>Jabodent</span>
       </Anchor>
 
-      <p class="px-2">
+      <p class="px-2 py-2">
         Drive, Integrity, Professionalism, Teamwork & Innovation
       </p>
     </div>
@@ -65,8 +65,10 @@ import Link from "./Link.astro";
   footer {
     @apply relative top-0 left-0 w-full;
     @apply text-base;
-    @apply py-5;
+    @apply py-12;
     @apply z-10;
+
+    // @apply 
   }
 
   .footer-layout {
@@ -94,7 +96,7 @@ import Link from "./Link.astro";
   .footer-list,
   .contacts-list {
     @apply flex flex-col;
-    @apply gap-1;
+    @apply gap-1 py-2;
   }
 
   .contact-item,
@@ -136,7 +138,6 @@ import Link from "./Link.astro";
 
     &:hover:before {
       @apply opacity-100;
-
     }
   }
 </style>
