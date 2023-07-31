@@ -9,7 +9,7 @@ import Button from "./Button.astro";
 <nav>
   <div class="navbar-bg"></div>
   <div class="navbar-layout">
-    <Link class="navbar-highlight navbar-logo" href="/">
+    <Link class="interactive-highlight using-fixed navbar-logo" href="/">
       <IconLogo />
       <span>Jabodent</span>
     </Link>
@@ -22,19 +22,19 @@ import Button from "./Button.astro";
         ["/contact", "Contact"],
       ].map(([href, name]) => 
         <li>
-          <Link class="navbar-highlight navbar-item" {href}>{name}</Link>
+          <Link class="interactive-highlight using-fixed navbar-item" {href}>{name}</Link>
         </li>
       )}
     </ul>
 
     <div class="navbar-divider"></div>
 
-    <Button class="navbar-highlight navbar-button navbar-search">
+    <Button class="interactive-highlight using-fixed navbar-button navbar-search">
       <IconSearch />
       <span>Search</span>
     </Button>
 
-    <Button class="navbar-highlight navbar-button navbar-menu">
+    <Button class="interactive-highlight using-fixed navbar-button navbar-menu">
       <div class="floating-dot"></div>
       <span>Menu</span>
     </Button>
@@ -42,7 +42,6 @@ import Button from "./Button.astro";
 </nav>
 
 <script>
-  const highlights: HTMLElement[] = Array.from(document.querySelectorAll(".navbar-highlight")!);
   const menu: HTMLDivElement = document.querySelector(".navbar-menu")!;
   const nav: HTMLElement = document.querySelector("nav")!;
   if (menu) {
@@ -50,41 +49,13 @@ import Button from "./Button.astro";
       nav?.classList.toggle("open");
     }
   }
-  if (nav) {
-    const rect = nav.getBoundingClientRect();
-    nav.onmousemove = (e) => {
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      
-      nav.style.setProperty("--highlight-x", `${x}px`);
-      nav.style.setProperty("--highlight-y", `${y}px`);
-    }
-
-    for (const el of highlights) {
-      const rect = el.getBoundingClientRect();
-
-      const x = rect.left;
-      const y = rect.top;
-
-      el.style.setProperty("--initial-x", `${x}px`);
-      el.style.setProperty("--initial-y", `${y}px`);
-    }
-  }
 </script>
 
 <style lang="scss">
   nav {
-    @apply fixed top-0 left-0 w-full;
-    @apply h-16;
+    @apply fixed top-0 left-0;
+    @apply w-full h-16;
     @apply z-10;
-
-    --highlight-x: 0px;
-    --highlight-y: 0px;
-    --highlight-show: 0;
-
-    &:hover {
-      --highlight-show: 1;
-    }
   }
 
   .navbar-bg {
@@ -190,50 +161,7 @@ import Button from "./Button.astro";
   .navbar-button {
     @apply flex flex-row items-center gap-2;
     @apply px-3.5 py-1.5 rounded-full;
-    @apply hover:bg-black/[0.075] dark:hover:bg-white/[0.075];
-  }
-
-  .navbar-highlight {
-    @apply relative;
-    @apply hover:bg-black/[0.025] dark:hover:bg-white/[0.025];
-    transition-property: all;
-
-    --gradient-x: calc(var(--highlight-x) - var(--initial-x, 0) + 10px);
-    --gradient-y: calc(var(--highlight-y) - var(--initial-y, 0) + 10px);
-
-    --gradient-color: 0 0 0;
-    @media (prefers-color-scheme: dark) {
-      --gradient-color: 255 255 255;
-    }
-
-    @apply transition-colors;
-    transition-property: all;
-
-    --light-effect: radial-gradient(circle at var(--gradient-x) var(--gradient-y), rgb(var(--gradient-color) / min(var(--highlight-show), 0.2)) 20%, transparent);
-    background-image: var(--light-effect);
-    // background-position: var(--gradient-x) var(--gradient-y);
-    background-repeat: no-repeat;
-
-    &:after {
-      @apply transition-colors;
-      transition-property: all;
-
-      --gradient: radial-gradient(50% 100% at var(--gradient-x) var(--gradient-y), rgb(var(--gradient-color) / min(var(--highlight-show), 0.7)) 20%, transparent);
-
-      z-index: -1;
-      // background-image: var(--gradient);
-      background-size: 300% 300%;
-      background-repeat: no-repeat;
-
-      mask: linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-
-      content: "";
-      display: block;
-      @apply absolute inset-0 w-full h-full;
-      @apply rounded-[inherit] p-[1px];
-    }
+    @apply hover:bg-black/[0.025] dark:hover:bg-white/[0.075];
   }
 
   .navbar-search {

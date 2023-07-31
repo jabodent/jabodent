@@ -1,0 +1,96 @@
+---
+
+---
+
+<script>
+  const root = document.documentElement || document.body;
+  let rect = root.getBoundingClientRect();
+  root.onmousemove = (e) => {
+    const x = e.pageX - rect.left;
+    const y = e.pageY - rect.top;
+
+    const fixedX = e.clientX - rect.left;
+    const fixedY = e.clientY - rect.top;
+    
+    root.style.setProperty("--highlight-x", `${x}px`);
+    root.style.setProperty("--highlight-y", `${y}px`);
+
+    root.style.setProperty("--highlight-fixed-x", `${fixedX}px`);
+    root.style.setProperty("--highlight-fixed-y", `${fixedY}px`);
+  }
+
+  function initialConfig() {
+    const highlights: HTMLElement[] = Array.from(document.querySelectorAll(".interactive-highlight")!);
+    for (const el of highlights) {
+      const rect = el.getBoundingClientRect();
+
+      const x = rect.left + window.scrollX;
+      const y = rect.top + window.scrollY;
+
+      el.style.setProperty("--initial-x", `${x}px`);
+      el.style.setProperty("--initial-y", `${y}px`);
+    }
+  }
+
+  initialConfig();
+
+  globalThis.addEventListener("resize", initialConfig)
+</script>
+
+<style lang="scss" is:global>
+  :root {
+    --highlight-x: 0px;
+    --highlight-y: 0px;
+
+    --highlight-fixed-x: 0px;
+    --highlight-fixed-y: 0px;
+  }
+
+  .interactive-highlight {
+    --flashlight-x: calc(var(--highlight-x) - var(--initial-x, 0) + 10px);
+    --flashlight-y: calc(var(--highlight-y) - var(--initial-y, 0) + 10px);
+    --flashlight-pos: var(--flashlight-x) var(--flashlight-y);
+
+    --flashlight-color: 50 50 50;
+    @media (prefers-color-scheme: dark) {
+      --flashlight-color: 255 255 255;
+    }
+
+    --flashlight: radial-gradient(100px 100px at var(--flashlight-pos), rgb(var(--flashlight-color) / 0.1) 20%, transparent);
+
+    &.using-fixed {
+      --flashlight-x: calc(var(--highlight-fixed-x) - var(--initial-x, 0) + 10px);
+      --flashlight-y: calc(var(--highlight-fixed-y) - var(--initial-y, 0) + 10px);
+    }
+
+    @apply transition-colors;
+    transition-property: theme('transitionProperty.colors'), background-image;
+
+    @apply relative;
+    @apply hover:bg-black/[0.025] dark:hover:bg-white/[0.025];
+
+    background-image: var(--flashlight);
+    background-repeat: no-repeat;
+
+    &:after {
+      --flashlight-shine: radial-gradient(50% 100% at var(--flashlight-pos), rgb(var(--flashlight-color) / 0.6), transparent);
+
+      @apply transition-colors;
+      transition-property: theme('transitionProperty.colors'), background-image;
+
+      background-image: var(--flashlight-shine);
+      background-size: 300% 300%;
+      background-repeat: no-repeat;
+      z-index: -1;
+
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+
+      content: "";
+      display: block;
+      @apply absolute inset-0 w-full h-full;
+      @apply rounded-[inherit] p-[1px];
+    }
+  }
+</style>
