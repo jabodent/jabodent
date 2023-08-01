@@ -2877,12 +2877,10 @@ packages:
     resolution: {integrity: sha1-nbe1lJatPzz+8wp1FC0tkwrXJlE=}
     dev: true
 
-  /json5@2.2.0:
-    resolution: {integrity: sha512-f+8cldu7X/y7RAJurMEJmdoKXGB/X550w2Nr3tTbezL6RwEE/iMcm+tZnXeoZtKuOq6ft8+CqzEkrIgx1fPoQA==}
+  /json5@2.2.3:
+    resolution: {integrity: sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg==}
     engines: {node: '>=6'}
     hasBin: true
-    dependencies:
-      minimist: 1.2.5
     dev: true
 
   /jsonfile@3.0.1:
@@ -4754,7 +4752,7 @@ packages:
       fast-glob: 3.2.10
       globrex: 0.1.2
       ignore: 5.2.0
-      json5: 2.2.0
+      json5: 2.2.3
       micro-memoize: 4.0.9
       npm-run-path: 4.0.1
       pid-cwd: 1.2.0
