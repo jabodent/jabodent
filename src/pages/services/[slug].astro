@@ -43,7 +43,7 @@ const { Content } = await render();
   </div>
 
   <div class="mx-auto max-h-[45dvh] overflow-hidden object-top">
-    <CloudinaryImage {...data.image} />
+    <CloudinaryImage {...data.image} class="w-full h-full" />
   </div>
 
   <div class="mx-auto max-w-[65ch] px-2 py-16">
@@ -58,6 +58,12 @@ const { Content } = await render();
 
   :global(.c-breadcrumbs) {
     text-transform: capitalize;
+  }
+
+  :global(.c-breadcrumbs__crumb a) {
+    @apply transition-colors;
+    transition-property: theme('transitionProperty.colors'), font-weight;
+    @apply hover:font-[900];
   }
 
   h1 {
