@@ -13,6 +13,9 @@ dependencies:
   cloudinary:
     specifier: ^1.40.0
     version: 1.40.0
+  postcss-spring-easing:
+    specifier: ^1.0.2
+    version: 1.0.2(postcss-value-parser@4.2.0)(spring-easing@2.3.3)
   solid-js:
     specifier: ^1.7.11
     version: 1.7.11
@@ -87,9 +90,6 @@ devDependencies:
   astro-webmanifest:
     specifier: ^0.6.0
     version: 0.6.0
-  postcss-spring-easing:
-    specifier: ^1.0.2
-    version: 1.0.2(postcss-value-parser@4.2.0)(spring-easing@2.3.3)
   sass:
     specifier: ^1.66.1
     version: 1.66.1
@@ -4547,7 +4547,7 @@ packages:
       postcss: 8.4.28
       postcss-value-parser: 4.2.0
       spring-easing: 2.3.3
-    dev: true
+    dev: false
 
   /postcss-value-parser@4.2.0:
     resolution: {integrity: sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==}
@@ -5120,7 +5120,7 @@ packages:
 
   /spring-easing@2.3.3:
     resolution: {integrity: sha512-ozfwQ7FyhMrSEEDgeZt08ecM3XdzhtN7BZEdjjh4TdbAzrDzKDVc5kU1El8fapFepvN5NOKO8ZFg1O1cR75hew==}
-    dev: true
+    dev: false
 
   /sprintf-js@1.0.3:
     resolution: {integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==}
