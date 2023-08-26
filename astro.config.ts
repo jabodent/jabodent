@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import { FileSystemIconLoader } from 'unplugin-icons/loaders';
 import Icons from 'unplugin-icons/vite';
 
+import autoAdapter from "astro-auto-adapter";
 import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 import solid from "@astrojs/solid-js";
@@ -21,6 +22,7 @@ export default defineConfig({
       entrypoint: "astro/assets/services/sharp"
     }
   },
+  adapter: await autoAdapter(),
   integrations: [
     mdx({ gfm: true, }),
     solid(), 
