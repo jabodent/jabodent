@@ -1,14 +1,14 @@
-function defineConfig(/** @type {import('tailwindcss').Config} */ opts) {
-	return opts;
-}
+import type { Config } from "tailwindcss";
 
 /** @type {import('tailwindcss').Config} */
 export default defineConfig({
-	// darkMode: "class",
+	darkMode: "class",
 	content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
 	theme: {
 		extend: {
 			screens: {
+				"lt-xsm": { max: "320px" },
+				xsm: "320px",
 				"lt-sm": { max: "640px" },
 				sm: "640px",
 				"lt-md": { max: "768px" },
@@ -72,8 +72,10 @@ export default defineConfig({
 			},
 		},
 	},
-	// corePlugins: {
-	// 	preflight: false,
-	// },
 	plugins: [],
 })
+
+
+function defineConfig(opts: Config) {
+	return opts;
+}

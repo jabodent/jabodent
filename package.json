@@ -14,8 +14,8 @@
     "@acab/reset.css": "^0.6.0",
     "@fontsource-variable/manrope": "^5.0.8",
     "@fontsource-variable/playfair-display": "^5.0.9",
-    "postcss-spring-easing": "^1.0.2",
     "cloudinary": "^1.40.0",
+    "postcss-spring-easing": "^1.0.2",
     "solid-js": "^1.7.11",
     "tailwindcss": "^3.3.3"
   },
@@ -37,7 +37,6 @@
     "astro": "^2.10.14",
     "astro-auto-adapter": "^1.0.0",
     "astro-breadcrumbs": "^1.6.1",
-    "astro-color-scheme": "^1.1.2",
     "astro-compress": "^2.0.14",
     "astro-satori": "^0.1.6",
     "astro-seo-schema": "^2.2.0",

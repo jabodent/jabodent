@@ -75,9 +75,6 @@ devDependencies:
   astro-breadcrumbs:
     specifier: ^1.6.1
     version: 1.6.1(astro@2.10.14)
-  astro-color-scheme:
-    specifier: ^1.1.2
-    version: 1.1.2
   astro-compress:
     specifier: ^2.0.14
     version: 2.0.14
@@ -1524,10 +1521,6 @@ packages:
       astro: ^2.0.0-beta.0
     dependencies:
       astro: 2.10.14(sass@1.66.1)(sharp@0.32.5)
-    dev: true
-
-  /astro-color-scheme@1.1.2:
-    resolution: {integrity: sha512-HCnBlb805QaT8xgPB59Qur9wqFKoLGA3gQjY33SQe07re1XTF8ksJ3UT8KF55V14aNwfhe/dr4WC0ZZ2DL7U7g==}
     dev: true
 
   /astro-compress@2.0.14:

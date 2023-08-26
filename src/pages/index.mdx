@@ -8,15 +8,43 @@ import List from "~/components/List.astro";
 import Link from "~/components/Link.astro";
 import Anchor from "~/components/Anchor.astro";
 
+import FluentClockRegular from "~icons/fluent/clock-24-regular";
+import FluentNotebookRegular from "~icons/fluent/notebook-24-regular";
+import FluentThumbLikeRegular from "~icons/fluent/thumb-like-24-regular";
+import FluentTrophyRegular from "~icons/fluent/trophy-24-regular";
+
 export const components = {
   ul: List,
-  a: Link
-}
+  a: Link,
+};
+
+export const stats = [
+  {
+    icon: FluentClockRegular,
+    title: "21+",
+    description: "Years of Experience",
+  },
+  {
+    icon: FluentNotebookRegular,
+    title: "154+",
+    description: "Projects Completed",
+  },
+  {
+    icon: FluentThumbLikeRegular,
+    title: "785+",
+    description: "Happy Clients",
+  },
+  {
+    icon: FluentTrophyRegular,
+    title: "14+",
+    description: "Awards Won",
+  },
+];
 
 <Intro />
 
-<div class="mx-auto max-w-[65ch] px-4 py-16 md:py-24 flex flex-col">
-  <section class="pb-24">
+<div class="mx-auto max-w-[65ch] xsm:-mt-16 px-4 lt-xsm:py-16 pb-16 md:pb-24 flex flex-col">
+  <section>
     ## About Us
 
     <br />
@@ -26,39 +54,71 @@ export const components = {
     <br />
 
     [Learn why you can trust us to deliver.](/about)
-  </section>
 
-  <section class="pb-24">
-    ## Mission & Vision
+  </section>
+</div>
+
+<div class="mx-auto max-w-[65ch] px-4 flex flex-col">
+  <section class="pb-12">
+    <div>
+      ## Mission & Vision
+
+      <br />
+
+      Our Vision is to be a leading African Marine, Oil and Gas player with global brand visibility by the year 2023. Our Mission is to deliver customer centric, innovative, well priced services.
+    </div>
+
+  </section>
+</div>
+
+<div class="mx-auto max-w-screen-lg px-4 pb-16 flex flex-col">
+  <section class="bg-gray-100/70 dark:bg-gray-800/40 p-4 sm:p-8 lg:p-16 rounded-xl">
+    <h2 class="text-center text-secondary">Skills & Services</h2>
 
     <br />
 
-    Our Vision is to be a leading African Marine, Oil and Gas player with global brand visibility by the year 2023. Our Mission is to deliver customer centric, innovative, well priced services.
-  </section>
+    <div class="grid lt-xsm:grid-cols-1 grid-cols-2 sm:grid-cols-4 justify-items-center">
+      {stats.map((stat, index) => (
+        <div class="flex p-2 gap-2">
+          <div class="h-6 w-6 flex justify-center bg-secondary dark:text-black rounded">
+            <stat.icon />
+          </div>
 
-  <section class="pb-24">
-    ## Skills & Services
-
-    <br />
-
-    * SMS Manual Preparation And Review
-    * Marine Facility / Equipment Condition And Value
-    * Pre-Purchase Survey
-    * On And Off Hire Bunker / Condition Surveys
-    * Draft Surveys
-    * Damage / Repair Survey
-    * Dynamic Positioning Survey (Fmea)
-    * Cargo Lifting And Gear Survey
-    ... and more.
+          <div>
+            <p class="text-base font-bold">{stat.title}</p>
+            <p class="text-xs">{stat.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
 
     <br />
 
-    [Take a look at the full list of services we offer.](/services)
+    <div class="md:columns-2 mx-auto text-base/8 ">
 
-    {/* List of accomplishments as little cards */}
+      * SMS Manual Preparation And Review
+      * Marine Facility / Equipment Condition & Value
+      * Pre-Purchase Survey
+      * On And Off Hire Bunker / Condition Surveys
+      * Draft Surveys
+      * Damage / Repair Survey
+      * Dynamic Positioning Survey (Fmea)
+      * Cargo Lifting And Gear Survey
+      ... and more.
+
+    </div>
+
+    <br />
+
+    <div class="flex justify-center">
+      <Anchor href="/services" class="text-secondary hover:bg-gray-100/10 px-2 underline rounded">Take a look at the full list of services we offer.</Anchor>
+    </div>
+
   </section>
+</div>
 
-  <section >
+<div class="mx-auto max-w-[65ch] px-4 py-16 pb-24 flex flex-col">
+  <section>
     ## Why Choose Us?
 
     <br />
@@ -79,16 +139,22 @@ export const components = {
     <br />
 
     [Find out how we deliver quality in all our services.](/services)
+
   </section>
 </div>
 
 <div class="mx-auto max-w-[85ch] p-2">
   <div class="py-16 bg-secondary text-black rounded-xl">
     <div class="flex flex-col gap-4 mx-auto px-4 sm:px-8 max-w-[65ch]">
-      ## Would you like to work with us?
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      ## Would you like to work with us? 
+      
+      Looking to optimize your offshore operations? From SMS Manual Preparation to Dynamic Positioning Surveys, we've got you covered. Let's talk about how we can help you achieve safety and efficiency.
+  
       <div class="pt-2">
-        <Anchor href="/contact" class="transition-all font-[400] hover:font-[900] bg-white/70 dark:bg-black/90 dark:text-white rounded-md px-4 py-2 inline-block">
+        <Anchor
+          href="/contact"
+          class="transition-all border-2 border-transparent border-dotted dark:border-dashed hover:border-black dark:hover:border-white font-[400] bg-white/70 dark:bg-black/90 dark:text-white rounded-md px-4 py-2 inline-block"
+        >
           Leave a message
         </Anchor>
       </div>

@@ -5,6 +5,8 @@
     "jsxImportSource": "solid-js",
     "types": ["unplugin-icons/types/solid"],
     
+    "verbatimModuleSyntax": true,
+    "allowArbitraryExtensions": true,
     "allowImportingTsExtensions": true,
     "ignoreDeprecations": "5.0",
     "strictNullChecks": true,

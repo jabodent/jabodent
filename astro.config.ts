@@ -22,6 +22,7 @@ export default defineConfig({
       entrypoint: "astro/assets/services/sharp"
     }
   },
+  output: "hybrid",
   adapter: await autoAdapter(),
   integrations: [
     mdx({ gfm: true, }),

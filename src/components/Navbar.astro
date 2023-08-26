@@ -1,15 +1,15 @@
 ---
 import IconLogo from "~icons/local/logo";
 import IconSearch from "~icons/fluent/search-24-regular";
+import FluentDarkThemeFilled from '~icons/fluent/dark-theme-24-regular'
 
 import Link from "./Anchor.astro";
 import Button from "./Button.astro";
-
 ---
 <nav>
   <div class="navbar-bg"></div>
   <div class="navbar-layout">
-    <Link class="interactive-highlight using-fixed navbar-logo" href="/">
+    <Link class="using-fixed navbar-logo" href="/">
       <IconLogo />
       <span>Jabodent</span>
     </Link>
@@ -22,7 +22,7 @@ import Button from "./Button.astro";
         ["/contact", "Contact"],
       ].map(([href, name]) => 
         <li>
-          <Link class="interactive-highlight using-fixed navbar-item" {href}>{name}</Link>
+          <Link class="using-fixed navbar-item" {href}>{name}</Link>
         </li>
       )}
     </ul>
@@ -163,6 +163,16 @@ import Button from "./Button.astro";
     @apply flex flex-row items-center gap-2;
     @apply px-3.5 py-1.5 rounded-full;
     @apply hover:bg-black/[0.025] dark:hover:bg-white/[0.075];
+  }
+
+  .navbar-icon-button {
+    @apply md:bg-black/[0.05] md:dark:bg-white/[0.05];
+    @apply h-10;
+
+    svg {
+      min-width: 1.2em;
+      min-height: 1.2em;
+    }
   }
 
   .navbar-search {

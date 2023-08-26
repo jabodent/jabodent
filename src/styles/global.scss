@@ -16,7 +16,8 @@
 @layer page {
 	html, body {
 		font-family: var(--sans);
-		@apply dark:bg-black;
+		@apply bg-white dark:bg-black;
+		@apply text-black dark:text-white;
 		@apply text-base;
 	}
 

@@ -8,18 +8,19 @@
   let rect = root.getBoundingClientRect();
 
   root.onmousemove = throttle((e) => {
-    const x = e.pageX - rect.left;
-    const y = e.pageY - rect.top;
+    const { left, top } = rect;
+    const x = e.pageX - left;
+    const y = e.pageY - top;
 
-    const fixedX = e.clientX - rect.left;
-    const fixedY = e.clientY - rect.top;
+    const fixedX = e.clientX - left;
+    const fixedY = e.clientY - top;
     
     root.style.setProperty("--highlight-x", `${x}px`);
     root.style.setProperty("--highlight-y", `${y}px`);
 
     root.style.setProperty("--highlight-fixed-x", `${fixedX}px`);
     root.style.setProperty("--highlight-fixed-y", `${fixedY}px`);
-  }, 150)
+  }, 100)
 
   function initialConfig() {
     const highlights: HTMLElement[] = Array.from(document.querySelectorAll(".interactive-highlight")!);
@@ -40,12 +41,32 @@
 </script>
 
 <style lang="scss" is:global>
+  $variables: (
+    "highlight-x",
+    "highlight-y",
+    "highlight-fixed-x",
+    "highlight-fixed-y",
+  );
+
+  @each $variable in $variables {
+    @property --highlight-#{$variable} {
+      syntax: "<length>";
+      inherits: true;
+      initial-value: 0px;
+    }
+  }
+
   :root {
     --highlight-x: 0px;
     --highlight-y: 0px;
 
     --highlight-fixed-x: 0px;
     --highlight-fixed-y: 0px;
+    
+    transition-property: --highlight-x, --highlight-y, --highlight-fixed-x, --highlight-fixed-y;
+    transition-timing-function: spring;
+    transition-delay: 200ms;
+    transition-duration: var(--spring-duration, 150ms);
   }
 
   .interactive-highlight {
@@ -54,7 +75,7 @@
     --flashlight-pos: var(--flashlight-x) var(--flashlight-y);
 
     --flashlight-color: 50 50 50;
-    @media (prefers-color-scheme: dark) {
+    .dark & {
       --flashlight-color: 255 255 255;
     }
 
@@ -67,7 +88,7 @@
 
     @apply transition-colors;
     transition-property: theme('transitionProperty.colors'), background-image;
-    transition: background spring 8s;
+    // transition: background spring 8s;
 
     @apply relative;
     @apply hover:bg-black/[0.025] dark:hover:bg-white/[0.025];

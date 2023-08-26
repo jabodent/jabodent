@@ -17,7 +17,7 @@ export interface Props {
       Offshore Consultants that deliver excellence
     </p>
   </header>
-
+<!-- 
   <div class="absolute bottom-6 left-0 w-full flex flex-row justify-center">
     <Button class="scroll-button">
       <div class="scroll-indicator">
@@ -27,7 +27,7 @@ export interface Props {
       </div>
       Scroll
     </Button>
-  </div>
+  </div> -->
 </section>
 
 
@@ -44,7 +44,13 @@ export interface Props {
       --mask-start: 50%;
       mask-image: linear-gradient(rgb(0 0 0 / 20%) 2%, black var(--mask-start), rgb(0 0 0 / 55%), transparent);
 
-      @media (prefers-color-scheme: dark) {
+      &:after {
+        content: "";
+        @apply absolute inset-0 block;
+        @apply backdrop-saturate-[1.5];
+      }
+
+      .dark & {
         // rgb(0 0 0 / 20%) 2%,
         --mask-start: 20%;
         mask-image: linear-gradient( black var(--mask-start), rgb(0 0 0 / 55%), transparent);
@@ -118,7 +124,7 @@ export interface Props {
         display: flex;
 
         @apply pt-2;
-        @apply border-2 border-current rounded-full;
+        @apply border border-current rounded-full;
 
         .scroll-wheel-container {
           @apply overflow-hidden rounded-full;

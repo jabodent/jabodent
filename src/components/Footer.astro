@@ -2,12 +2,13 @@
 import IconLogo from "~icons/local/logo";
 import Anchor from "./Anchor.astro";
 import Link from "./Link.astro";
+import ThemeSwitch from "./ThemeSwitch.astro";
 ---
 
 <footer>
   <section class="footer-layout">
     <div>
-      <Anchor class="footer-logo interactive-highlight">
+      <Anchor class="footer-logo">
         <IconLogo />
         <span>Jabodent</span>
       </Anchor>
@@ -15,36 +16,48 @@ import Link from "./Link.astro";
       <p class="px-2 py-2">
         Drive, Integrity, Professionalism, Teamwork & Innovation
       </p>
+
+      <ThemeSwitch as="div" strategy="select" class="inline-flex flex-col px-2 py-2 md:pt-4 ">
+        <!-- <strong class="font-[600]">Theme Switch</strong> -->
+        <div class="px-2 py-0.5 rounded border focus-within:ring-2 ring-blue-500">
+          <label for="themeSwitcher" class="sr-only">Select Theme</label>
+          <select id="themeSwitcher" class="bg-transparent border-transparent outline-none" aria-label="Theme Switcher">
+            <option value="system" aria-label="Use the built-in system dark or light mode setting">System Theme</option>
+            <option value="dark" aria-label="Switch to dark theme">Dark Theme</option>
+            <option value="light" aria-label="Switch to light theme">Light Theme</option>
+          </select>
+        </div>
+      </ThemeSwitch>
     </div>
 
     <div class="px-2 py-1">
       <h3>Quick Links</h3>
 
-      <ul class="footer-list">
+      <ul class="footer-list hover:text-black/40 dark:hover:text-white/50">
         {[
           ["/about", "About"],
           ["/services", "Services"],
           ["/contact", "Contact"],
         ].map(([href, name]) => 
-          <li>
+          <li class="transition-colors duration-300 hover:text-black dark:hover:text-white">
             <Link class="footer-item" {href}>{name}</Link>
           </li>
         )}
       </ul>
     </div>
 
-    <div class="px-2 py-1">
+    <div class="px-2 py-1 group">
       <p>
         Plot E10A, Close 51, VGC Lekki
         Peninsular, Lagos, Nigeria.
       </p>
 
-      <ul class="contacts-list">
+      <ul class="contacts-list group-hover:text-black/40 dark:group-hover:text-white/50">
         {[
           ["tel:+234-803-332-4072", "+234-803-332-4072"],
           ["mailto:info@jabodent.com", "info@jabodent.com"],
         ].map(([href, name]) => 
-          <li>
+          <li class="transition-colors duration-300 hover:text-black dark:hover:text-white">
             <Link class="contact-item" {href}>{name}</Link>
           </li>
         )}
