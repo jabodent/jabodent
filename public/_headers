@@ -9,10 +9,6 @@
   X-UA-Compatible: IE=edge
   Content-Security-Policy: default-src 'self'; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://res.cloudinary.com https://okikio.dev https://jabodent.com data:; script-src 'self' https://res.cloudinary.com https://cdn.polyfill.io; connect-src 'self'; block-all-mixed-content; upgrade-insecure-requests; base-uri 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; media-src 'self' https://res.cloudinary.com/; form-action 'self'; frame-ancestors 'self';
   Permissions-Policy: geolocation=(), microphone=(), usb=(), sync-xhr=(self), camera=(), interest-cohort=()
-  Link: </css/app.min.css>; rel=preload; as=style
-  Link: </fonts/manrope-700-latin.woff2>; rel=preload; as=font; type=font/woff2; crossorigin=anonymous
-  Link: </fonts/playfair-display-900-latin.woff2>; rel=preload; as=font; type=font/woff2; crossorigin=anonymous
-  Link: </js/theme.min.js>; rel=preload; as=script
   Link: <https://cdn.polyfill.io>; rel=preconnect; crossorigin
   Link: <https://res.cloudinary.com>; rel=preconnect; crossorigin
   
@@ -22,27 +18,9 @@
 /team/john-a-b-oyedeji.html
   X-Robots-Tag: index, follow, noimageindex
 
-/css/*.css
-  Cache-Control: public, max-age=604800, stale-while-revalidate=6480
-  Content-Type: text/css
-
-/js/*.js
-  Cache-Control: public, max-age=604800, stale-while-revalidate=6480
-  Content-Type: text/javascript
-
-/js/theme.min.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
-
 /manifest.json
   Cache-Control: public, max-age=604800, stale-while-revalidate=6480
   Content-Type: application/manifest+json
-
-/fonts/*.woff2
-  Cache-Control: public, max-age=31536000, immutable
-  Content-Type: font/woff2
 
 /polyfill/*
   Cache-Control: public, s-maxage=604800, max-age=604800, stale-while-revalidate=31536000
