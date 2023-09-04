@@ -5,7 +5,7 @@ import Link from "./Link.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
 ---
 
-<footer>
+<footer transition:persist>
   <section class="footer-layout">
     <div>
       <Anchor class="footer-logo">
@@ -112,7 +112,7 @@ import ThemeSwitch from "./ThemeSwitch.astro";
 
   .contact-item,
   .footer-item {
-    @apply block px-3 py-2 text-center;
+    @apply inline-block px-1 py-1 leading-none text-center;
   }
 
   .contact-item,
