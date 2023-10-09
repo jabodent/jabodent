@@ -68,7 +68,7 @@
         "gulp-typescript": "^6.0.0-alpha.1",
         "lodash.clonedeep": "^4.5.0",
         "plugin-error": "^1.0.1",
-        "postcss": "^8.4.5",
+        "postcss": "^8.4.31",
         "postcss-csso": "^6.0.0",
         "posthtml": "^0.16.5",
         "posthtml-match-helper": "^1.0.1",
