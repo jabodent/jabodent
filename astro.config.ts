@@ -49,20 +49,20 @@ export default defineConfig({
       }
     }),
     
-    orama({
-      // We can generate more than one DB, with different configurations
-      mydb: {
-        // Required. Only pages matching this path regex will be indexed
-        pathMatcher: /.*/,
+    // orama({
+    //   // We can generate more than one DB, with different configurations
+    //   mydb: {
+    //     // Required. Only pages matching this path regex will be indexed
+    //     pathMatcher: /.*/,
 
-        // Optional. 'english' by default
-        language: 'english',
+    //     // Optional. 'english' by default
+    //     language: 'english',
 
-        // Optional. ['body'] by default. Use it to constraint what is used to
-        // index a page.
-        contentSelectors: ['h1', 'main']
-      }
-    })
+    //     // Optional. ['body'] by default. Use it to constraint what is used to
+    //     // index a page.
+    //     contentSelectors: ['h1', 'main']
+    //   }
+    // })
   ],
   vite: {
     build: {
