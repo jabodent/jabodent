@@ -1,0 +1,20 @@
+---
+layout: ../layouts/HomepageLayout.astro
+title: Jabodent — An independent marine specialist organization
+---
+
+import { Search } from "~/components/Search.tsx";
+import NavbarSpacer from "~/components/NavbarSpacer.astro";
+export const prerender = true;
+
+<NavbarSpacer />
+
+<div class="mx-auto max-w-screen-lg py-16 md:py-24 flex flex-col">
+  <section class="mx-auto max-w-[65ch] px-2 pb-16">
+    # Search
+
+    <Search client:load="solid" />
+
+    We are an independent marine specialist organization inspired to serve the Marine Oil and Gas communities with reliability, integrity and consistent delivery.
+  </section>
+</div>

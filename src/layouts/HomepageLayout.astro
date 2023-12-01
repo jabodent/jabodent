@@ -10,6 +10,10 @@ export interface Props {
 ---
 <BaseLayout {...Astro.props}>
   <Navbar />
-  <slot />
+  
+  <main>
+    <slot />
+  </main>
+
   <Footer />
 </BaseLayout>
