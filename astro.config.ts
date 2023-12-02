@@ -10,7 +10,7 @@ import solid from "@astrojs/solid-js";
 import mdx from "@astrojs/mdx";
 
 import webmanifest from "astro-webmanifest";
-import orama from "@fratzinger/orama-plugin-astro";
+// import orama from "@fratzinger/orama-plugin-astro";
 // import orama from "@orama/plugin-astro";
 import compress from "astro-compress";
 import satori from "astro-satori";
