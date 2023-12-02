@@ -11,9 +11,12 @@ import { Schema } from "astro-seo-schema";
 
 export interface Props {
 	title: string;
+	content?: {
+		title: string;
+	}
 }
 
-const { title } = Astro.props;
+const { title } = Object.assign({}, Astro.props?.content, Astro.props);
 ---
 
 <!DOCTYPE html>

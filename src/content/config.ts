@@ -1,5 +1,5 @@
 // 1. Import utilities from `astro:content`
-import { image, z, defineCollection } from 'astro:content';
+import { z, defineCollection } from 'astro:content';
 
 export const collections = {
   'services': defineCollection({
