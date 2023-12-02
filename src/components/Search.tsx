@@ -9,7 +9,7 @@ import FluentSearch24Regular from "~icons/fluent/search-24-regular";
 // We load the DB that we generated at build time, this is an asynchronous
 // operation, so we must either await, or rely on `.then` calls.
 // Load the DB generated at build time as a promise.
-// const dbPromise = getOramaDB("mydb");
+const dbPromise = getOramaDB("mydb");
 
 /**
  * Defines the shape of the search state including the input and results.
@@ -65,9 +65,9 @@ export function SearchProvider({ initialInput = null, initialResults = SEARCH_DE
 
   async function performSearch(newInput: string) {
     setInput(newInput);
-    // const db = await dbPromise;
-    // const searchResults = await search(db, { term: newInput });
-    // setResults(searchResults);
+    const db = await dbPromise;
+    const searchResults = await search(db, { term: newInput });
+    setResults(searchResults);
   }
 
   return (
