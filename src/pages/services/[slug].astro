@@ -58,6 +58,14 @@ const { Content } = await render();
 
   :global(.c-breadcrumbs) {
     text-transform: capitalize;
+
+    :global(ol) {
+      @apply flex flex-row;
+    }
+
+    :global(ol li) {
+      @apply list-none;
+    }
   }
 
   :global(.c-breadcrumbs__crumb a) {
