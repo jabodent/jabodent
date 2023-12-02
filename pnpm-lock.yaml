@@ -57,9 +57,6 @@ devDependencies:
   '@astropub/flow':
     specifier: ^0.4.0
     version: 0.4.0
-  '@fratzinger/orama-plugin-astro':
-    specifier: ^1.0.1
-    version: 1.0.1(astro@3.6.4)
   '@iconify-json/fluent':
     specifier: ^1.1.43
     version: 1.1.43
@@ -1346,17 +1343,6 @@ packages:
     resolution: {integrity: sha512-q4K/bihmrk4tn1v5zgznr9NYcTE6TVgtEkg8iiEude880/iVI+up+nDGXLV3Qt9hJYFAja5xOTCZFB5RhX4d6g==}
     dev: false
 
-  /@fratzinger/orama-plugin-astro@1.0.1(astro@3.6.4):
-    resolution: {integrity: sha512-DWUeGw6iMuL8QBDmPUVwz0xJDol84RXoUv2h7RCLyg9QxOP82VQBFOhxwQ00p6pbdTdS+Qr2uZyf/VmHb3s+5g==}
-    engines: {node: '>=18.0.0'}
-    peerDependencies:
-      astro: ^2.0.4
-    dependencies:
-      '@orama/orama': 1.2.11
-      astro: 3.6.4(sass@1.69.5)(typescript@5.3.2)
-      html-to-text: 9.0.5
-    dev: true
-
   /@iarna/toml@2.2.5:
     resolution: {integrity: sha512-trnsAYxU3xnS1gPHPyU961coFyLkh4gAD/0zQ5mymY4yOZ+CYvsPqUbOFSw0aDM4y0tV7tiFxL/1XfXPNC6IPg==}
     dev: true
@@ -1690,11 +1676,6 @@ packages:
     dependencies:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.15.0
-
-  /@orama/orama@1.2.11:
-    resolution: {integrity: sha512-0yDcWgxOX0je18Z5dR64r4L3Jzm6bDNIpqM7qSu7H+9qhf6EsnlJbICrjt/oJ+WYnwiog4T0OXduVfLwAX+NVA==}
-    engines: {node: '>= 16.0.0'}
-    dev: true
 
   /@orama/orama@2.0.0-beta.7:
     resolution: {integrity: sha512-7JlCMVoqJ2QBZtJ7H1shYbiVnaJJf5M/LI/H+b/YUyop0wnYTNfi6bRHuGhEMqh8ACXkHPNs0IHkyCKz+mFIXg==}
