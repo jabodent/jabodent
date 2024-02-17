@@ -37,7 +37,7 @@
 
   initialConfig();
 
-  globalThis.addEventListener("resize", initialConfig)
+  globalThis.addEventListener("resize", initialConfig);
 </script>
 
 <style lang="scss" is:global>
@@ -99,9 +99,12 @@
     &:after {
       --flashlight-shine: radial-gradient(50% 80% at var(--flashlight-pos), rgb(var(--flashlight-color) / 0.6), transparent);
 
-      @apply transition-colors;
-      transition-property: theme('transitionProperty.colors'), background-image;
-      transition: background spring 8s;
+      // Assuming html.support-animation .navbar-bg is the selector you want
+      // html.support-animation & {
+        @apply transition-colors;
+        transition-property: theme('transitionProperty.colors'), background-image;
+        transition: background spring 8s;
+      // }
 
       background-image: var(--flashlight-shine);
       background-size: 300% 300%;

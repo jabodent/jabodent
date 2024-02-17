@@ -5,7 +5,13 @@ export interface Props {
   as?: "div" | "span";
 }
 
-const { strategy, defaultTheme = "system", as: Element = "span", class: className, ...attrs } = Astro.props;
+const {
+  strategy,
+  defaultTheme = "system",
+  as: Element = "span",
+  class: className,
+  ...attrs
+} = Astro.props;
 ---
 
 <Element id="astro-color-scheme-switch" class={className} {...attrs}>
@@ -19,63 +25,100 @@ const { strategy, defaultTheme = "system", as: Element = "span", class: classNam
 </style>
 
 <script define:vars={{ strategy, defaultTheme }}>
-const themeSwitch = document.getElementById("astro-color-scheme-switch");
-const theme = themeGet();
-const themeMatcher = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeSwitch = document.getElementById("astro-color-scheme-switch");
+  const themeMatcher = window.matchMedia("(prefers-color-scheme: dark)");
 
-// Based on [joshwcomeau.com/gatsby/dark-mode/]
-function getTheme() {
-  const theme = localStorage.getItem("theme");
-  // If the user has explicitly chosen light or dark,
-  // let's use it. Otherwise, this value will be null.
-  if (typeof theme === "string") return theme;
+  // Based on [joshwcomeau.com/gatsby/dark-mode/]
+  function getTheme() {
+    const theme = localStorage.getItem("theme");
+    // If the user has explicitly chosen light or dark,
+    // let's use it. Otherwise, this value will be null.
+    if (typeof theme === "string") return theme;
 
-  // If they are using a browser/OS that doesn't support
-  // color themes, let's default to 'light'.
-  return null;
-}
-
-function setTheme(theme) {
-  // If the user has explicitly chosen light or dark, store the default theme
-  if (typeof theme === "string") localStorage.setItem("theme", theme);
-}
-
-function mediaTheme() {
-  // If they haven't been explicitly set, let's check the media query
-  const hasMediaQueryPreference = typeof themeMatcher.matches === "boolean";
-  if (hasMediaQueryPreference) return themeMatcher.matches ? "dark" : "light";
-  return null;
-}
-
-function updateAppliedTheme(value) {
-  const theme = value === "system" ? mediaTheme() : value;
-  document.documentElement.classList.remove("light", "dark");
-  document.documentElement.classList.add(theme);
-  document.documentElement.setAttribute("data-theme", value);
-}
-
-// Get theme from html tag, if it has a theme or get it from localStorage
-function themeGet() {
-  const themeAttr = document.documentElement.getAttribute("data-theme");
-  if (typeof themeAttr === "string" && themeAttr?.length) {
-    return themeAttr;
+    // If they are using a browser/OS that doesn't support
+    // color themes, let's default to 'light'.
+    return null;
   }
 
-  return getTheme();
-}
+  function setTheme(theme) {
+    // If the user has explicitly chosen light or dark, store the default theme
+    if (typeof theme === "string") localStorage.setItem("theme", theme);
+  }
 
-// Set theme in localStorage, as well as in the html tag
-function themeSet(theme) {
-  updateAppliedTheme(theme);
-  setTheme(theme);
-}
+  function mediaTheme() {
+    // If they haven't been explicitly set, let's check the media query
+    const hasMediaQueryPreference = typeof themeMatcher.matches === "boolean";
+    if (hasMediaQueryPreference) return themeMatcher.matches ? "dark" : "light";
+    return null;
+  }
 
-const selectors = Object.fromEntries(["button", "select", "checkbox", "radio"].map(x => [x, x]))
-function themeChange() {
-  themeSet("system");
+  function updateAppliedTheme(value, doc = document) {
+    const theme = value === "system" ? mediaTheme() : value;
+    doc.documentElement.classList.remove("light", "dark");
+    doc.documentElement.classList.add(theme);
+    doc.documentElement.setAttribute("data-theme", value);
+  }
 
-  try {
-    const selector = selectors[strategy]
+  // Get theme from html tag, if it has a theme or get it from localStorage
+  function themeGet(doc = document) {
+    const themeAttr = doc.documentElement.getAttribute("data-theme");
+    if (typeof themeAttr === "string" && themeAttr?.length) {
+      return themeAttr;
+    }
+
+    return getTheme();
+  }
+
+  // Set theme in localStorage, as well as in the html tag
+  function themeSet(theme, doc = document) {
+    updateAppliedTheme(theme, doc);
+    setTheme(theme);
+  }
+
+  const selectors = Object.fromEntries(
+    ["button", "select", "checkbox", "radio"].map((x) => [x, x])
+  );
+  function themeChange(doc = document) {
+    themeSet("system");
+
+    try {
+      const selector = selectors[strategy];
+      const element = themeSwitch.querySelector(selector);
+      if (!element) {
+        throw new Error(
+          `plugin-astro-color-scheme: <${selector}> element must be present inside 'themeSwitch' or change the 'strategy' attribute`
+        );
+      }
+
+      if (selector === "form") {
+        element.value = "system";
+        Array.from(element.querySelectorAll("input")).forEach((input) => {
+          input.checked = "system" === input.value;
+        });
+      } else {
+        element.value = "system";
+      }
+
+      console.log({
+        selector,
+        elementValue: element.value,
+      });
+
+      if (selector === "input") {
+        element.checked = defaultTheme !== element.value;
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  themeMatcher.addEventListener("change", themeChange);
+  window
+    .matchMedia("(prefers-color-scheme: light)")
+    .addEventListener("change", themeChange);
+
+  function setupThemeSwitch(selector, eventType, themeUpdater, doc = document) {
+    const theme = themeGet(doc);
     const element = themeSwitch.querySelector(selector);
     if (!element) {
       throw new Error(
@@ -84,86 +127,58 @@ function themeChange() {
     }
 
     if (selector === "form") {
-      element.value = "system";
+      element.value = theme || defaultTheme || "system";
       Array.from(element.querySelectorAll("input")).forEach((input) => {
-        input.checked = ("system") === input.value;
+        input.checked = (theme || defaultTheme || "system") === input.value;
       });
     } else {
-      element.value = "system";
+      element.value = theme || defaultTheme || "system";
     }
-
-
-    console.log({
-      selector,
-      elementValue: element.value
-    })
 
     if (selector === "input") {
       element.checked = defaultTheme !== element.value;
     }
-  } catch (e) {
-    console.error(e);
-  }
-}
 
-themeMatcher.addEventListener("change", themeChange);
-window
-  .matchMedia("(prefers-color-scheme: light)")
-  .addEventListener("change", themeChange);
-
-function setupThemeSwitch(selector, eventType, themeUpdater) {
-  const element = themeSwitch.querySelector(selector);
-  if (!element) {
-    throw new Error(
-      `plugin-astro-color-scheme: <${selector}> element must be present inside 'themeSwitch' or change the 'strategy' attribute`
-    );
+    themeSet(element.value, doc);
+    element.addEventListener(eventType, themeUpdater);
   }
 
-  if (selector === "form") {
-    element.value = theme || defaultTheme || "system";
-    Array.from(element.querySelectorAll("input")).forEach((input) => {
-      input.checked =
-        (theme || defaultTheme || "system") === input.value;
-    });
-  } else {
-    element.value = theme || defaultTheme || "system";
+  function initTheme(doc = document) {
+    switch (strategy) {
+      case "button":
+        setupThemeSwitch("button", "click", (event) => {
+          const settheme = themeGet(doc) === "dark" ? "light" : "dark";
+          themeSet(settheme, doc);
+        }, doc);
+        break;
+      case "select":
+        setupThemeSwitch("select", "change", (event) => {
+          const select = event.target;
+          themeSet(select.value, doc);
+        }, doc);
+        break;
+      case "checkbox":
+        setupThemeSwitch("input", "change", (event) => {
+          const checkbox = event.target;
+          const settheme = checkbox.value === "dark" ? "light" : "dark";
+          checkbox.value = settheme;
+          themeSet(settheme, doc);
+        }, doc);
+        break;
+      case "radio":
+        setupThemeSwitch("form", "click", (event) => {
+          themeSet(event.target.value, doc);
+        }, doc);
+        break;
+      default:
+        themeSet(theme || defaultTheme || themeMatcher.matches, doc);
+    }
   }
 
-  if (selector === "input") {
-    element.checked = defaultTheme !== element.value;
-  }
-
-  themeSet(element.value);
-  element.addEventListener(eventType, themeUpdater);
-}
-
-switch (strategy) {
-  case "button":
-    setupThemeSwitch("button", "click", (event) => {
-      const settheme = themeGet() === "dark" ? "light" : "dark";
-      themeSet(settheme);
-    });
-    break;
-  case "select":
-    setupThemeSwitch("select", "change", (event) => {
-      const select = event.target;
-      themeSet(select.value);
-    });
-    break;
-  case "checkbox":
-    setupThemeSwitch("input", "change", (event) => {
-      const checkbox = event.target;
-      const settheme = checkbox.value === "dark" ? "light" : "dark";
-      checkbox.value = settheme;
-      themeSet(settheme);
-    });
-    break;
-  case "radio":
-    setupThemeSwitch("form", "click", (event) => {
-      themeSet(event.target.value);
-    });
-    break;
-  default:
-    themeSet(theme || defaultTheme || themeMatcher.matches);
-  }
+  initTheme();
+  
+  document.addEventListener('astro:before-swap', ev => {
+    // Pass the incoming document to set the theme on it
+    initTheme(ev.newDocument);
+  });
 </script>

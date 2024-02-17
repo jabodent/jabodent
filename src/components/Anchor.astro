@@ -20,4 +20,10 @@ const isCurrent = url.href === Astro.url.href
 	[slot=external-icon] {
 		@apply inline-block align-middle;
 	}
+
+  :global(.hover-link a) {
+    @apply transition-colors;
+    transition-property: theme('transitionProperty.colors'), font-weight;
+    @apply hover:font-[900];
+  }
 </style>

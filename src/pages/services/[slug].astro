@@ -13,21 +13,29 @@ import { Breadcrumbs } from "astro-breadcrumbs";
 
 import List from "~/components/List.astro";
 import Link from "~/components/Link.astro";
+import Anchor from "~components/Anchor.astro";
 
 export type Props = CollectionEntry<"services">;
 
 // 1. Generate a new path for every collection entry
 export async function getStaticPaths() {
   const blogEntries = await getCollection("services");
-  return blogEntries.map((entry) => ({
+
+  const blogPages = blogEntries.map((entry) => ({
     params: { slug: entry.slug },
     props: { ...entry, draft: entry.data.draft },
-  }));
+  }))
+
+  return blogPages;
 }
 
 // 2. When it's time to render, you can get the entry directly from the prop
 const { data, render } = Astro.props;
 const { Content } = await render();
+
+const blogEntries = await getCollection("services");
+export const prerender =  true;
+
 ---
 
 <HomepageLayout title={data.title}>
@@ -42,12 +50,24 @@ const { Content } = await render();
     <h1>{data.title.replace(" and ", " & ")}</h1>
   </div>
 
-  <div class="mx-auto max-h-[45dvh] overflow-hidden object-top">
-    <CloudinaryImage {...data.image} class="w-full h-full" />
+  <div class="max-w-screen-lg mx-auto object-center sm:px-2">
+    <CloudinaryImage {...data.image} class="w-full h-full overflow-hidden max-h-[60lvh]  sm:rounded-lg" />
   </div>
 
-  <div class="mx-auto max-w-[65ch] px-2 py-16">
+  <div class="mx-auto max-w-[65ch] px-2 py-8 sm:py-16">
     <Content />
+  </div>
+
+  <div class="flex flex-row flex-stretch gap-4 mx-auto max-w-[75ch] px-2 pb-4 sm:pb-8">
+    <Anchor href="/" class="backdrop-blur transition-colors bg-gray-300/50 hover:bg-gray-200/50 dark:bg-gray-800/50 hover:dark:bg-gray-500/50 flex flex-col gap-0.5 px-4 py-5 rounded-lg w-full">
+      <span>Previous</span>
+      <h4 class="text-2xl font-bold">Robot</h4>
+    </Anchor>
+
+    <Anchor href="/" class="backdrop-blur transition-colors bg-gray-300/50 hover:bg-gray-200/50 dark:bg-gray-800/50 hover:dark:bg-gray-500/50 flex flex-col items-end gap-0.5 px-4 py-5 rounded-lg w-full">
+      <span>Next</span>
+      <h4 class="text-2xl font-bold">Boxer</h4>
+    </Anchor>
   </div>
 </HomepageLayout>
 
@@ -59,12 +79,12 @@ const { Content } = await render();
   :global(.c-breadcrumbs) {
     text-transform: capitalize;
 
-    :global(ol) {
+    :global(ol), :global(ol li) {
       @apply flex flex-row;
     }
 
     :global(ol li) {
-      @apply list-none;
+      @apply list-none pb-[0.75ex];
     }
   }
 
@@ -72,11 +92,16 @@ const { Content } = await render();
     @apply transition-colors;
     transition-property: theme('transitionProperty.colors'), font-weight;
     @apply hover:font-[900];
+		@apply lt-sm:text-sm;
   }
 
   h1 {
-		@apply text-4xl font-extrabold;
+		@apply text-2xl sm:text-3xl md:text-4xl font-extrabold;
 		line-height: calc(1em + 2ex);
+
+    @screen lt-sm {
+      line-height: calc(1em + 0.5ex);
+    }
   }
 
   :global(ol li) {

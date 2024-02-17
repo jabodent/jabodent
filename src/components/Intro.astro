@@ -8,7 +8,7 @@ export interface Props {
 ---
 <section class="intro">
   <div class="intro-bg">
-    <CloudinaryImage src="stoney-wave" alt="Stone wave..." class="intro-bg-img" />
+    <CloudinaryImage src="https://images.unsplash.com/photo-1707903986667-59af7a0faa38" alt="Stone wave..." class="intro-bg-img" loading="eager" />
   </div>
 
   <header>
@@ -37,7 +37,7 @@ export interface Props {
     align-items: center;
     position: relative;
 
-    height: 65lvh;
+    height: 70lvh;
     display: flex;
 
     &-bg {
@@ -48,6 +48,24 @@ export interface Props {
         content: "";
         @apply absolute inset-0 block;
         @apply backdrop-saturate-[1.5];
+
+        @supports (animation-timeline: scroll(root block)) {
+          backdrop-filter: saturate(1.5) blur(0);
+
+          animation: 1.5s linear forwards blur;
+          animation-timeline: scroll(root block);
+
+          @keyframes blur {
+            from {
+              backdrop-filter: saturate(1.5) blur(2px);
+            }
+
+            to {
+              backdrop-filter: saturate(1.5) blur(48px);
+            }
+          }
+
+        }
       }
 
       .dark & {
@@ -69,7 +87,7 @@ export interface Props {
           @apply absolute;
           translate: 0px 0px;
 
-          animation: 2.5s linear forwards slide-up;
+          animation: 14.5s linear forwards slide-up;
           animation-timeline: scroll(root block);
 
           @keyframes slide-up {
@@ -78,7 +96,7 @@ export interface Props {
             }
 
             to {
-              translate: 0px 100vh;
+              translate: 0px 50lvh;
             }
           }
 
@@ -93,6 +111,24 @@ export interface Props {
       display: flex;
 
       @apply gap-4 flex-grow z-[1];
+
+      @supports (animation-timeline: scroll(root block)) {
+        translate: 0px 0px;
+
+        animation: 1.5s linear forwards slide-down;
+        animation-timeline: scroll(root block);
+
+        @keyframes slide-down {
+          from {
+            translate: 0px 0px;
+          }
+
+          to {
+            translate: 0px 90lvh;
+          }
+        }
+
+      }
     }
 
     h1 {

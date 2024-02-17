@@ -10,11 +10,11 @@ export interface Props extends BaseLayoutProps {
 
 ---
 <BaseLayout {...Astro.props}>
-  <Navbar />
+  <Navbar transition:persist />
   
   <main>
     <slot />
   </main>
 
-  <Footer />
+  <Footer transition:persist />
 </BaseLayout>

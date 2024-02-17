@@ -1,9 +1,9 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, squooshImageService } from 'astro/config';
 
 import { FileSystemIconLoader } from 'unplugin-icons/loaders';
 import Icons from 'unplugin-icons/vite';
 
-import autoAdapter from "astro-auto-adapter";
+import { adapter, output } from "astro-auto-adapter";
 import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 import solid from "@astrojs/solid-js";
@@ -18,12 +18,10 @@ import satori from "astro-satori";
 export default defineConfig({
   site: "https://jabodent.com",
   image: {
-    service: { 
-      entrypoint: "astro/assets/services/sharp"
-    }
+    service: squooshImageService()
   },
-  output: "hybrid",
-  adapter: await autoAdapter(),
+  output: output(),
+  adapter: await adapter(),
   integrations: [
     mdx({ gfm: true, }),
     solid(), 
@@ -31,6 +29,22 @@ export default defineConfig({
     tailwind({ 
       applyBaseStyles: false 
     }),
+
+    orama({
+      // We can generate more than one DB, with different configurations
+      mydb: {
+        // Required. Only pages matching this path regex will be indexed
+        pathMatcher: /.*/,
+
+        // Optional. 'english' by default
+        language: 'english',
+
+        // Optional. ['body'] by default. Use it to constraint what is used to
+        // index a page.
+        contentSelectors: ['h1', 'main'],
+      }
+    }),
+
     satori(),
     compress(),
 
@@ -48,21 +62,6 @@ export default defineConfig({
         outfile: "manifest.json",
       }
     }),
-    
-    // orama({
-    //   // We can generate more than one DB, with different configurations
-    //   mydb: {
-    //     // Required. Only pages matching this path regex will be indexed
-    //     pathMatcher: /.*/,
-
-    //     // Optional. 'english' by default
-    //     language: 'english',
-
-    //     // Optional. ['body'] by default. Use it to constraint what is used to
-    //     // index a page.
-    //     contentSelectors: ['h1', 'main']
-    //   }
-    // })
   ],
   vite: {
     build: {

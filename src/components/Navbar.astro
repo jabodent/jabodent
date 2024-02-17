@@ -5,8 +5,10 @@ import FluentDarkThemeFilled from '~icons/fluent/dark-theme-24-regular'
 
 import Link from "./Anchor.astro";
 import Button from "./Button.astro";
+
+const { url } = Astro;
 ---
-<nav transition:persist>
+<nav>
   <div class="navbar-bg"></div>
   <div class="navbar-layout">
     <Link class="using-fixed navbar-logo" href="/">
@@ -22,7 +24,13 @@ import Button from "./Button.astro";
         ["/contact", "Contact"],
       ].map(([href, name]) => 
         <li>
-          <Link class="using-fixed navbar-item" {href}>{name}</Link>
+          <Link 
+            class="using-fixed navbar-item" 
+            class:list={{ "active": href === url.pathname }} 
+            {href}
+          >
+            {name}
+          </Link>
         </li>
       )}
     </ul>
@@ -60,7 +68,6 @@ import Button from "./Button.astro";
 
   .navbar-bg {
     --mask-start: 60%;
-
     --transition: 0.2s ease-out;
     transition: 
       mask-size var(--transition);
@@ -119,11 +126,21 @@ import Button from "./Button.astro";
 
   .navbar-item {
     @apply block px-3 py-2 text-center;
+
+    &.active {
+      @apply bg-black/[0.1] dark:bg-white/[0.2] rounded-xl;
+
+      &:before {
+        @apply opacity-100;
+        @apply backdrop-saturate-150;
+      }
+        
+    }
   }
 
   .navbar-item,
   .navbar-logo {
-    @apply hover:bg-black/[0.125] dark:hover:bg-white/[0.125] rounded-md;
+    @apply hover:bg-black/[0.125] dark:hover:bg-white/[0.225] rounded-md;
   }
 
   .navbar-divider {
