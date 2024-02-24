@@ -92,16 +92,21 @@ export const prerender =  true;
     }
   }
 
+  :global(.c-breadcrumbs__crumb:has(.c-breadcrumbs__link.is-index)) {
+    @apply flex-shrink-0;
+  }
+
   :global(.c-breadcrumbs__link.is-index) {
-
-
+    @apply py-1;
   }
 
   :global(.c-breadcrumbs__crumb a) {
     @apply transition-colors;
     transition-property: theme('transitionProperty.colors'), font-weight;
-    @apply hover:font-[900];
+
+    // @apply hover:font-[900];
 		@apply lt-sm:text-sm;
+    @apply dark:text-secondary hover:bg-gray-300/30 dark:hover:bg-gray-100/10 px-2 underline rounded-md;
   }
 
   h1 {

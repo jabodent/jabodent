@@ -8,6 +8,7 @@ const isExternal = Astro.props.asExternal && url.host !== Astro.url.host
 const isCurrent = url.href === Astro.url.href
 ---
 <a
+	data-anchor
 	aria-current={isCurrent ? 'page' : null}
 	rel={isExternal ? 'noopener' : null}
 	{...Astro.props}
@@ -17,6 +18,7 @@ const isCurrent = url.href === Astro.url.href
 </a>
 
 <style lang="scss">
+
 	[slot=external-icon] {
 		@apply inline-block align-middle;
 	}

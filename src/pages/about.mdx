@@ -5,12 +5,12 @@ title: About us — Jabodent
 
 import CloudinaryImage from "~/components/CloudinaryImage.astro";
 import NavbarSpacer from "~/components/NavbarSpacer.astro";
+import FilledLink from "~/components/FilledLink.astro";
 import List from "~/components/List.astro";
-import Link from "~/components/Link.astro";
 
 export const components = {
   ul: List,
-  a: Link
+  a: FilledLink
 }
 
 <NavbarSpacer />
@@ -34,7 +34,7 @@ export const components = {
 
   <div class="md:px-2">
     <div class="md:rounded-lg max-h-[350px] md:max-h-[500px] overflow-hidden">
-      <CloudinaryImage src="stoney-wave" loading="eager" />
+      <CloudinaryImage src="stoney-wave" alt="A bird's-eye view of a turquoise sea washing over a pebble beach, creating white foam. The aerial perspective highlights the clear water and textured shoreline. Photo from @johnonolan on Unsplash." loading="eager" />
     </div>
   </div>
 

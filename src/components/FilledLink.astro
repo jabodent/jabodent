@@ -1,0 +1,12 @@
+---
+import Link from "./Link.astro";
+export type { Props } from "./Link.astro";
+const { 
+  "data-anchor-type": achorType = "fill",
+  ...props
+} = Astro.props;
+---
+
+<Link data-anchor-type={achorType} {...props}>
+  <slot />  
+</Link>

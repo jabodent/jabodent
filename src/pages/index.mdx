@@ -5,8 +5,8 @@ title: Jabodent — An independent marine specialist organization
 
 import Intro from "~/components/Intro.astro";
 import List from "~/components/List.astro";
-import Link from "~/components/Link.astro";
 import Anchor from "~/components/Anchor.astro";
+import FilledLink from "~/components/FilledLink.astro";
 
 import FluentClockRegular from "~icons/fluent/clock-24-regular";
 import FluentNotebookRegular from "~icons/fluent/notebook-24-regular";
@@ -15,7 +15,7 @@ import FluentTrophyRegular from "~icons/fluent/trophy-24-regular";
 
 export const components = {
   ul: List,
-  a: Link,
+  a: FilledLink,
 };
 
 export const stats = [
@@ -54,6 +54,8 @@ export const stats = [
     <br />
 
     [Learn why you can trust us to deliver.](/about)
+
+    {/* <Anchor href="/about" data-anchor-type="fill">Learn why you can trust us to deliver.</Anchor> */}
 
   </section>
 </div>
@@ -111,7 +113,7 @@ export const stats = [
     <br />
 
     <div class="flex justify-center">
-      <Anchor href="/services" class="dark:text-secondary hover:bg-gray-300/30 dark:hover:bg-gray-100/10 px-2 underline rounded-md">Take a look at the full list of services we offer.</Anchor>
+      [Take a look at the full list of services we offer.](/services)
     </div>
 
   </section>

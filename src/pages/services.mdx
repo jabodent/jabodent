@@ -5,12 +5,12 @@ title: Our Services — Jabodent
 
 import NavbarSpacer from "../components/NavbarSpacer.astro";
 import List from "../components/List.astro";
-import Link from "../components/Link.astro";
+import FilledLink from "../components/FilledLink.astro";
 import { services } from './_services.ts';
 
 export const components = {
   ul: List,
-  a: Link
+  a: FilledLink
 }
 
 <NavbarSpacer />
@@ -29,9 +29,9 @@ export const components = {
       {services.map(service => { 
         return (
           <li>
-            <Link href={`/services/${service.slug}`}>
+            <FilledLink href={`/services/${service.slug}`}>
               {service.data.title}
-            </Link>
+            </FilledLink>
           </li>
         ); 
       })} 
