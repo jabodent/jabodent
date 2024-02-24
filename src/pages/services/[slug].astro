@@ -6,6 +6,7 @@ import CloudinaryImage from "~/components/CloudinaryImage.astro";
 import HomepageLayout from "~/layouts/HomepageLayout.astro";
 import NavbarSpacer from "~/components/NavbarSpacer.astro";
 
+import FluentHome24Filled from '~icons/fluent/home-24-filled';
 import FluentHome24Regular from '~icons/fluent/home-24-regular';
 import FluentChevronRight24Regular from '~icons/fluent/chevron-right-24-regular';
 
@@ -43,7 +44,10 @@ export const prerender =  true;
 
   <div class="mx-auto max-w-[65ch] px-2 pt-16 pb-4">
     <Breadcrumbs>
-      <FluentHome24Regular slot="index" />
+      <div class="group" slot="index">
+        <FluentHome24Filled class="hidden group-hover:block" />
+        <FluentHome24Regular class="block group-hover:hidden" />
+      </div>
       <FluentChevronRight24Regular slot="separator" />
     </Breadcrumbs>
 
@@ -51,7 +55,7 @@ export const prerender =  true;
   </div>
 
   <div class="max-w-screen-lg mx-auto object-center sm:px-2">
-    <CloudinaryImage {...data.image} class="w-full h-full overflow-hidden max-h-[60lvh]  sm:rounded-lg" />
+    <CloudinaryImage {...data.image} class="w-full h-full overflow-hidden max-h-[60lvh] sm:rounded-lg" />
   </div>
 
   <div class="mx-auto max-w-[65ch] px-2 py-8 sm:py-16">
@@ -59,12 +63,12 @@ export const prerender =  true;
   </div>
 
   <div class="flex flex-row flex-stretch gap-4 mx-auto max-w-[75ch] px-2 pb-4 sm:pb-8">
-    <Anchor href="/" class="backdrop-blur transition-colors bg-gray-300/50 hover:bg-gray-200/50 dark:bg-gray-800/50 hover:dark:bg-gray-500/50 flex flex-col gap-0.5 px-4 py-5 rounded-lg w-full">
+    <Anchor href="/" class="backdrop-blur transition-colors duration-300 bg-gray-300/50 hover:bg-gray-200/50 dark:bg-gray-800/50 hover:dark:bg-gray-500/50 flex flex-col gap-0.5 px-4 py-5 rounded-lg w-full">
       <span>Previous</span>
       <h4 class="text-2xl font-bold">Robot</h4>
     </Anchor>
 
-    <Anchor href="/" class="backdrop-blur transition-colors bg-gray-300/50 hover:bg-gray-200/50 dark:bg-gray-800/50 hover:dark:bg-gray-500/50 flex flex-col items-end gap-0.5 px-4 py-5 rounded-lg w-full">
+    <Anchor href="/" class="backdrop-blur transition-colors duration-300 bg-gray-300/50 hover:bg-gray-200/50 dark:bg-gray-800/50 hover:dark:bg-gray-500/50 flex flex-col items-end gap-0.5 px-4 py-5 rounded-lg w-full">
       <span>Next</span>
       <h4 class="text-2xl font-bold">Boxer</h4>
     </Anchor>
@@ -80,12 +84,17 @@ export const prerender =  true;
     text-transform: capitalize;
 
     :global(ol), :global(ol li) {
-      @apply flex flex-row;
+      @apply flex flex-row items-center;
     }
 
     :global(ol li) {
       @apply list-none pb-[0.75ex];
     }
+  }
+
+  :global(.c-breadcrumbs__link.is-index) {
+
+
   }
 
   :global(.c-breadcrumbs__crumb a) {
@@ -97,7 +106,7 @@ export const prerender =  true;
 
   h1 {
 		@apply text-2xl sm:text-3xl md:text-4xl font-extrabold;
-		line-height: calc(1em + 2ex);
+		line-height: calc(1em + 1ex);
 
     @screen lt-sm {
       line-height: calc(1em + 0.5ex);
