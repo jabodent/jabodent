@@ -62,7 +62,7 @@ const { url } = Astro;
 
   init();
 
-  document.addEventListener("astro:before-swap", (ev) => {
+  document.addEventListener("astro:after-swap", (ev) => {
     // Pass the incoming document to set the theme on it
     init(ev.newDocument);
   });
