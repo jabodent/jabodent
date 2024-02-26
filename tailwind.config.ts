@@ -22,8 +22,9 @@ export default defineConfig({
 				transparent: "transparent",
 				current: "currentColor",
 
-				primary: "#319595",
+				primary: "#33a6a6",
 				secondary: "#fff0b1",
+				tertiary: "#b1e5d3",
 
 				translucentLight: "rgba(255, 255, 255, 0.63)",
 				translucentDark: "rgba(0, 0, 0, 0.63)",

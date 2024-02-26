@@ -17,6 +17,8 @@ const {
 	}
   
   [data-anchor-type=fill] {
-    @apply dark:text-secondary hover:bg-gray-300/30 dark:hover:bg-gray-100/10 px-2 underline rounded-md;
+    @apply transition-colors;
+    transition-property: theme('transitionProperty.colors'), font-weight;
+    @apply bg-secondary/30 dark:text-secondary dark:bg-gray-100/10 dark:hover:bg-secondary/30  px-2 underline rounded-md;
   }
 </style>

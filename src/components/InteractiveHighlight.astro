@@ -4,40 +4,56 @@
 
 <script>
   import { throttle } from "~/scripts/throttle.ts";
-  const root = document.documentElement || document.body;
-  let rect = root.getBoundingClientRect();
 
-  root.onmousemove = throttle((e) => {
-    const { left, top } = rect;
-    const x = e.pageX - left;
-    const y = e.pageY - top;
+  function highlight(doc = document) {
+    return function () {
+      const highlights: HTMLElement[] = Array.from(
+        doc.querySelectorAll(".interactive-highlight")!
+      );
+      for (const el of highlights) {
+        const rect = el.getBoundingClientRect();
 
-    const fixedX = e.clientX - left;
-    const fixedY = e.clientY - top;
-    
-    root.style.setProperty("--highlight-x", `${x}px`);
-    root.style.setProperty("--highlight-y", `${y}px`);
+        const x = rect.left + window.scrollX;
+        const y = rect.top + window.scrollY;
 
-    root.style.setProperty("--highlight-fixed-x", `${fixedX}px`);
-    root.style.setProperty("--highlight-fixed-y", `${fixedY}px`);
-  }, 100)
-
-  function initialConfig() {
-    const highlights: HTMLElement[] = Array.from(document.querySelectorAll(".interactive-highlight")!);
-    for (const el of highlights) {
-      const rect = el.getBoundingClientRect();
-
-      const x = rect.left + window.scrollX;
-      const y = rect.top + window.scrollY;
-
-      el.style.setProperty("--initial-x", `${x}px`);
-      el.style.setProperty("--initial-y", `${y}px`);
+        el.style.setProperty("--initial-x", `${x}px`);
+        el.style.setProperty("--initial-y", `${y}px`);
+      }
     }
   }
 
-  initialConfig();
+  function init(doc = document) {
+    let root = doc.documentElement || doc.body;
+    let rect = root.getBoundingClientRect();
 
-  globalThis.addEventListener("resize", initialConfig);
+    highlight(doc)();
+
+    root.onmousemove = throttle((e) => {
+      const { left, top } = rect;
+      const x = e.pageX - left;
+      const y = e.pageY - top;
+
+      const fixedX = e.clientX - left;
+      const fixedY = e.clientY - top;
+
+      root.style.setProperty("--highlight-x", `${x}px`);
+      root.style.setProperty("--highlight-y", `${y}px`);
+
+      root.style.setProperty("--highlight-fixed-x", `${fixedX}px`);
+      root.style.setProperty("--highlight-fixed-y", `${fixedY}px`);
+    }, 100);
+  }
+
+  globalThis.addEventListener("resize", highlight());
+  init();
+
+  document.addEventListener("astro:after-swap", (ev) => {
+    // Pass the incoming document to set the theme on it
+    console.log({
+      ev
+    })
+    init(ev.newDocument);
+  });
 </script>
 
 <style lang="scss" is:global>
@@ -45,7 +61,7 @@
     "highlight-x",
     "highlight-y",
     "highlight-fixed-x",
-    "highlight-fixed-y",
+    "highlight-fixed-y"
   );
 
   @each $variable in $variables {
@@ -62,8 +78,9 @@
 
     --highlight-fixed-x: 0px;
     --highlight-fixed-y: 0px;
-    
-    transition-property: --highlight-x, --highlight-y, --highlight-fixed-x, --highlight-fixed-y;
+
+    transition-property: --highlight-x, --highlight-y, --highlight-fixed-x,
+      --highlight-fixed-y;
     transition-timing-function: spring;
     transition-delay: 200ms;
     transition-duration: var(--spring-duration, 150ms);
@@ -79,15 +96,23 @@
       --flashlight-color: 255 255 255;
     }
 
-    --flashlight: radial-gradient(60px 60px at var(--flashlight-pos), rgb(var(--flashlight-color) / 0.1) 20%, transparent);
+    --flashlight: radial-gradient(
+      60px 60px at var(--flashlight-pos),
+      rgb(var(--flashlight-color) / 0.1) 20%,
+      transparent
+    );
 
     &.using-fixed {
-      --flashlight-x: calc(var(--highlight-fixed-x) - var(--initial-x, 0) + 10px);
-      --flashlight-y: calc(var(--highlight-fixed-y) - var(--initial-y, 0) + 10px);
+      --flashlight-x: calc(
+        var(--highlight-fixed-x) - var(--initial-x, 0) + 10px
+      );
+      --flashlight-y: calc(
+        var(--highlight-fixed-y) - var(--initial-y, 0) + 10px
+      );
     }
 
     @apply transition-colors;
-    transition-property: theme('transitionProperty.colors'), background-image;
+    transition-property: theme("transitionProperty.colors"), background-image;
     // transition: background spring 8s;
 
     @apply relative;
@@ -97,13 +122,17 @@
     background-repeat: no-repeat;
 
     &:after {
-      --flashlight-shine: radial-gradient(50% 80% at var(--flashlight-pos), rgb(var(--flashlight-color) / 0.6), transparent);
+      --flashlight-shine: radial-gradient(
+        50% 80% at var(--flashlight-pos),
+        rgb(var(--flashlight-color) / 0.6),
+        transparent
+      );
 
       // Assuming html.support-animation .navbar-bg is the selector you want
       // html.support-animation & {
-        @apply transition-colors;
-        transition-property: theme('transitionProperty.colors'), background-image;
-        transition: background spring 8s;
+      @apply transition-colors;
+      transition-property: theme("transitionProperty.colors"), background-image;
+      transition: background spring 8s;
       // }
 
       background-image: var(--flashlight-shine);
@@ -111,7 +140,9 @@
       background-repeat: no-repeat;
       z-index: -1;
 
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
 

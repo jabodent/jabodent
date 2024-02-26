@@ -11,11 +11,12 @@ export interface Props {
     <!-- https://images.unsplash.com/photo-1621346552657-e6a623d80375 -->
     <CloudinaryImage src="jabodent/beach-ledge" alt="Waves crash onto a rocky shore with mountains in the distance under a pastel sky. The photo conveys a mix of calm and motion, contrasting the steady rocks with the moving sea. Credit to maxwbender on Unsplash." class="intro-bg-img" loading="eager" />
     <!-- <CloudinaryImage src="https://images.unsplash.com/photo-1701906268419-b06b40559ad4" alt="Stone wave..." class="intro-bg-img hidden dark:block" loading="eager" /> -->
+    <div class="intro-bg-blur"></div>
   </div>
 
   <header>
     <h1 slot="title">Jabodent<span class="lt-sm:hidden leading-tight"> Offshore Consultants</span></h1>
-    <p slot="description">
+    <p slot="description" class="dark:text-tertiary">
       Offshore Consultants that deliver excellence
     </p>
   </header>
@@ -47,10 +48,9 @@ export interface Props {
       --mask-start: 50%;
       mask-image: linear-gradient(rgb(0 0 0 / 20%) 2%, black var(--mask-start), rgb(0 0 0 / 55%), transparent);
 
-      &:after {
-        content: "";
+      &-blur {
         @apply absolute inset-0 block;
-        @apply backdrop-saturate-[1.5];
+        @apply backdrop-saturate-[1.5]; 
 
         @supports (animation-timeline: scroll(root block)) {
           backdrop-filter: saturate(1.5) blur(0);
@@ -67,7 +67,6 @@ export interface Props {
               backdrop-filter: saturate(1.5) blur(48px);
             }
           }
-
         }
       }
 
@@ -117,6 +116,7 @@ export interface Props {
 
       @supports (animation-timeline: scroll(root block)) {
         translate: 0px 0px;
+        pointer-events: none;
 
         animation: 1.5s linear forwards slide-down;
         animation-timeline: scroll(root block);
@@ -127,7 +127,7 @@ export interface Props {
           }
 
           to {
-            translate: 0px 90lvh;
+            translate: 0px 75lvh;
           }
         }
 
@@ -137,11 +137,13 @@ export interface Props {
     h1 {
       font-family: var(--title);
       text-wrap: balance;
+      pointer-events: visible;
     }
 
     p {
       text-wrap: balance;
-      @apply text-xl;
+      @apply text-xl font-[500];
+      pointer-events: visible;
     }
 
     .scroll-button {

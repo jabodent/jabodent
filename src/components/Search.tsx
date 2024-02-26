@@ -12,26 +12,26 @@ import { For, createSignal } from "solid-js";
  * header, and content.
  */
 interface Document {
-  /** 
+  /**
    * The path to the document. This is typically a URL or a file path
    * that uniquely identifies the document within the system.
    */
   path: string;
 
-  /** 
+  /**
    * The title of the document. This is a brief, descriptive
    * title that summarizes the document's content or purpose.
    */
   title: string;
 
-  /** 
+  /**
    * The main header of the document. This is often used as a more
    * prominent title within the document itself, possibly more detailed
    * than the title used in listings or navigation.
    */
   h1: string;
 
-  /** 
+  /**
    * The main content of the document. This can include text, formatted
    * content, or even encoded data that represents the primary information
    * or message the document intends to convey.
@@ -42,7 +42,7 @@ interface Document {
 // We load the DB that we generated at build time, this is an asynchronous
 // operation, so we must either await, or rely on `.then` calls.
 // Load the DB generated at build time as a promise.
-const dbPromise =
+const dbPromise = () =>
   "document" in globalThis ? getOramaDB<AnyOrama<Document>>("mydb") : null;
 
 /**
@@ -72,25 +72,29 @@ const [results, setResults] = createSignal(SEARCH_DEFAULTS.results);
 
 /**
  * SearchProvider component provides search-related context to its children.
- * 
+ *
  * @param props - Optional initial values for the search input and results.
  */
 async function performSearch(newInput: string) {
   setInput(newInput);
 
-  const db = await dbPromise;
-  if (!db) return;
+  try {
+    const db = await dbPromise();
+    if (!db) return;
 
-  const searchResults = await search(db, {
-    term: newInput,
-    properties: "*",
-  });
-  setResults(searchResults);
+    const searchResults = await search(db, {
+      term: newInput,
+      properties: "*",
+    });
+    setResults(searchResults);
 
-  console.log({
-    newInput,
-    searchResults,
-  });
+    console.log({
+      newInput,
+      searchResults,
+    });
+  } catch (e) {
+    console.warn(e);
+  }
 }
 
 /**
@@ -107,7 +111,7 @@ function SearchInput() {
   function handleInput(event: Event) {
     const target = event.target as HTMLInputElement;
     console.log({
-      value: target.value
+      value: target.value,
     });
 
     performSearch(target.value);
@@ -145,8 +149,8 @@ function SearchInput() {
  */
 function SearchResults() {
   console.log({
-    list: results()
-  })
+    list: results(),
+  });
 
   /* Render the search result item. Modify as needed to display relevant data */
   return (

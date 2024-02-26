@@ -32,7 +32,7 @@
     "@astrojs/vercel": "^7.3.3",
     "@astrolib/seo": "1.0.0-beta.5",
     "@astropub/flow": "^0.4.0",
-    "@iconify-json/fluent": "^1.1.48",
+    "@iconify-json/fluent": "^1.1.49",
     "@iconify-json/mdi": "^1.1.64",
     "@orama/plugin-astro": "2.0.8",
     "astro": "^4.4.4",

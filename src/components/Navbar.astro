@@ -17,7 +17,7 @@ const { url } = Astro;
     </Link>
 
     <div class="flex-grow"></div>
-    <ul class="navbar-list">
+    <ul class="navbar-list lt-md:px-2">
       {[
         ["/about", "About"],
         ["/services", "Services"],
@@ -50,13 +50,22 @@ const { url } = Astro;
 </nav>
 
 <script>
-  const menu: HTMLDivElement = document.querySelector(".navbar-menu")!;
-  const nav: HTMLElement = document.querySelector("nav")!;
-  if (menu) {
-    menu.onclick = () => {
-      nav?.classList.toggle("open");
+  function init(doc = document) {
+    const menu: HTMLDivElement = doc.querySelector(".navbar-menu")!;
+    const nav: HTMLElement = doc.querySelector("nav")!;
+    if (menu) {
+      menu.onclick = () => {
+        nav?.classList.toggle("open");
+      }
     }
   }
+
+  init();
+
+  document.addEventListener("astro:before-swap", (ev) => {
+    // Pass the incoming document to set the theme on it
+    init(ev.newDocument);
+  });
 </script>
 
 <style lang="scss">
@@ -121,7 +130,8 @@ const { url } = Astro;
     @apply flex flex-row items-center overflow-auto;
     @apply gap-2 items-center md:justify-center;
     @apply lt-md:absolute lt-md:top-16 lt-md:left-0 lt-md:w-full;
-    @apply lt-md:h-12 px-3.5;
+    @apply lt-md:h-12;
+    // @apply px-3.5;
   }
 
   .navbar-item {
@@ -177,6 +187,7 @@ const { url } = Astro;
   }
 
   .navbar-button {
+    @apply dark:text-secondary;
     @apply flex flex-row items-center gap-2;
     @apply px-3 sm:px-3.5 py-1.5 rounded-full;
     @apply hover:bg-black/[0.025] dark:hover:bg-white/[0.075];

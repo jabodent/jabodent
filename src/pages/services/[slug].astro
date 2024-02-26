@@ -16,42 +16,45 @@ import List from "~/components/List.astro";
 import Link from "~/components/Link.astro";
 import Anchor from "~components/Anchor.astro";
 
-export type Props = CollectionEntry<"services">;
+export type Props = CollectionEntry<"services"> & { next: Props, prev: Props };
 
 // 1. Generate a new path for every collection entry
 export async function getStaticPaths() {
-  const blogEntries = await getCollection("services");
-
-  const blogPages = blogEntries.map((entry) => ({
+  const entries = await getCollection("services");
+  const pages = entries.map((entry, i) => ({
     params: { slug: entry.slug },
-    props: { ...entry, draft: entry.data.draft },
+    props: { 
+      ...entry, 
+      draft: entry.data.draft, 
+      next: entries.at(i + 1), 
+      prev: entries.at(i - 1) 
+    },
   }))
 
-  return blogPages;
+  return pages;
 }
 
-// 2. When it's time to render, you can get the entry directly from the prop
-const { data, render } = Astro.props;
-const { Content } = await render();
-
-const blogEntries = await getCollection("services");
 export const prerender =  true;
+
+// 2. When it's time to render, you can get the entry directly from the prop
+const { data, render, next: nextPage, prev: prevPage } = Astro.props;
+const { Content } = await render();
 
 ---
 
 <HomepageLayout title={data.title}>
   <NavbarSpacer />
 
-  <div class="mx-auto max-w-[65ch] px-2 pt-16 pb-4">
+  <div class="mx-auto max-w-[65ch] px-2 pt-8 sm:pt-16 pb-4">
     <Breadcrumbs>
-      <div class="group" slot="index">
-        <FluentHome24Filled class="hidden group-hover:block" />
-        <FluentHome24Regular class="block group-hover:hidden" />
+      <div slot="index">
+        <FluentHome24Filled class="icon-filled" />
+        <FluentHome24Regular class="icon-regular" />
       </div>
       <FluentChevronRight24Regular slot="separator" />
     </Breadcrumbs>
 
-    <h1>{data.title.replace(" and ", " & ")}</h1>
+    <h1 class="lt-sm:pt-4">{data.title.replace(" and ", " & ")}</h1>
   </div>
 
   <div class="max-w-screen-lg mx-auto object-center sm:px-2">
@@ -63,14 +66,14 @@ export const prerender =  true;
   </div>
 
   <div class="flex flex-row flex-stretch gap-4 mx-auto max-w-[75ch] px-2 pb-4 sm:pb-8">
-    <Anchor href="/" class="backdrop-blur transition-colors duration-300 bg-gray-300/50 hover:bg-gray-200/50 dark:bg-gray-800/50 hover:dark:bg-gray-500/50 flex flex-col gap-0.5 px-4 py-5 rounded-lg w-full">
+    <Anchor href={`/services/${prevPage?.slug}`} class="backdrop-blur transition-colors duration-300 bg-gray-300/50 hover:bg-gray-200/50 dark:bg-gray-800/50 hover:dark:bg-gray-500/50 flex flex-col gap-0.5 px-4 py-5 rounded-lg w-full">
       <span>Previous</span>
-      <h4 class="text-2xl font-bold">Robot</h4>
+      <h4 class="text-secondary text-2xl font-bold">{prevPage?.data.title}</h4>
     </Anchor>
 
-    <Anchor href="/" class="backdrop-blur transition-colors duration-300 bg-gray-300/50 hover:bg-gray-200/50 dark:bg-gray-800/50 hover:dark:bg-gray-500/50 flex flex-col items-end gap-0.5 px-4 py-5 rounded-lg w-full">
+    <Anchor href={`/services/${nextPage?.slug}`} class="backdrop-blur transition-colors duration-300 bg-gray-300/50 hover:bg-gray-200/50 dark:bg-gray-800/50 hover:dark:bg-gray-500/50 flex flex-col items-end gap-0.5 px-4 py-5 rounded-lg w-full">
       <span>Next</span>
-      <h4 class="text-2xl font-bold">Boxer</h4>
+      <h4 class="text-secondary text-2xl font-bold">{nextPage?.data.title}</h4>
     </Anchor>
   </div>
 </HomepageLayout>
@@ -98,6 +101,20 @@ export const prerender =  true;
 
   :global(.c-breadcrumbs__link.is-index) {
     @apply py-1;
+
+    & .icon-filled {
+      @apply hidden;
+    }
+    & .icon-regular {
+      @apply block;
+    }
+
+    &:hover .icon-filled {
+      @apply  block;
+    }
+    &:hover .icon-regular {
+      @apply hidden;
+    }
   }
 
   :global(.c-breadcrumbs__crumb a) {
@@ -106,7 +123,20 @@ export const prerender =  true;
 
     // @apply hover:font-[900];
 		@apply lt-sm:text-sm;
-    @apply dark:text-secondary hover:bg-gray-300/30 dark:hover:bg-gray-100/10 px-2 underline rounded-md;
+    @apply hover:bg-secondary px-2 underline decoration-transparent rounded-md;
+  }
+
+  :global(.dark .c-breadcrumbs__crumb a) {
+    @apply text-secondary hover:bg-gray-100/10 hover:decoration-current;
+
+    text-underline-offset: theme("size.1");
+
+    @screen sm {
+      text-underline-offset: theme("size.2");
+    }
+  }
+  :global(.dark .c-breadcrumbs__crumb a.is-current) {
+    @apply decoration-current;
   }
 
   h1 {
