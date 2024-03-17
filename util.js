@@ -8,7 +8,7 @@ import { obj as _obj } from "through2";
 import clonedeep from "lodash.clonedeep";
 import { basename, extname, dirname, join, relative } from "path";
 import applySourceMap from "vinyl-sourcemaps-apply";
-import sass from "sass";
+import * as sass from "sass";
 
 import gulp from "gulp";
 export const { src, dest, parallel, task, series, watch } = gulp;

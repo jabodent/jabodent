@@ -538,8 +538,8 @@ task("reload", () => {
 // Delete destFolder for added performance
 task("clean", async () => {
     if (jamstack) return Promise.resolve();
-    const { default: del } = await import("del");
-    return del(destFolder);
+    const { deleteAsync } = await import("del");
+    return deleteAsync(destFolder);
 });
 task("watch", async () => {
     const { default: bs } = await import("browser-sync");
