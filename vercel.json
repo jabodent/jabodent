@@ -4,14 +4,6 @@
         {
             "source": "/images/(.*)",
             "destination": "https://res.cloudinary.com/okikio-assets/image/upload/$1"
-        },
-        {
-            "source": "/polyfill/webanimations.js",
-            "destination": "https://cdn.polyfill.io/v3/polyfill.min.js?features=WebAnimations&flags=always"
-        },
-        {
-            "source": "/polyfill/polyfill.js",
-            "destination": "https://cdn.polyfill.io/v3/polyfill.min.js?features=default,es2015,es2016,es2017,es2018,Object.entries,fetch,IntersectionObserver,IntersectionObserverEntry,smoothscroll,matchMedia,localStorage,getComputedStyle,Element.prototype.scrollIntoView"
         }
     ],
     "headers": [
@@ -52,7 +44,7 @@
                 },
                 {
                     "key": "Content-Security-Policy",
-                    "value": "default-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://res.cloudinary.com https://okikio.dev data:; script-src 'self' https://res.cloudinary.com https://cdn.polyfill.io; connect-src 'self'; block-all-mixed-content; upgrade-insecure-requests; base-uri 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; media-src 'self' https://res.cloudinary.com/; form-action 'self'; frame-ancestors 'self';"
+                    "value": "default-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://res.cloudinary.com https://okikio.dev data:; script-src 'self' https://res.cloudinary.com; connect-src 'self'; block-all-mixed-content; upgrade-insecure-requests; base-uri 'self'; object-src 'none'; worker-src 'self'; manifest-src 'self'; media-src 'self' https://res.cloudinary.com/; form-action 'self'; frame-ancestors 'self';"
                 },
                 {
                     "key": "Permissions-Policy",
@@ -83,7 +75,7 @@
             ]
         },
         {
-            "source": "/(polyfill|images)/(.*)",
+            "source": "/(images)/(.*)",
             "headers": [
                 {
                     "key": "Cache-Control",
